@@ -70,23 +70,23 @@
     [".footer-cta h3", "Your next idea deserves a remarkable digital home."],
     [".footer-cta p", "Let's talk about what we can build together."],
     [".footer-cta .btn", "Start a project"],
-    [".footer-contact-minimal a", ["WhatsApp", "Email"]],
+    [".footer-contact-minimal a", ["<i class=\"fab fa-whatsapp\"></i> WhatsApp", "<i class=\"fas fa-envelope\"></i> Email"], true],
     [".footer-brand p", "Web design for tomorrow."],
     [".footer-bottom p", "© 2026 R Studio | Custom design, no ready-made templates."],
     [".footer-bottom a", "Leave a review"],
     [".site-footer .footer-nav a", ["Home", "Work", "Services", "About", "Contact"]],
-    [".whatsapp-float", "Chat on WhatsApp"],
+
     [".shop-nav-links span", ["NEW IN", "OBJECTS", "STORIES"]],
     [".shop-overline", "THE EVERYDAY EDIT / 2026"],
     [".shop-title", "Objects with<br><em>personality.</em>", true],
     ["#shop-cart-trigger", "BAG"],
     [".shop-view-switch button", ["DESKTOP", "MOBILE"]],
-    [".shop-categories button", ["ALL OBJECTS", "LIVING", "TECH", "WEAR"]],
+    [".shop-categories button", ["ALL OBJECTS <span>04</span>", "LIVING", "TECH", "WEAR"], true],
     [".product-quick", "QUICK VIEW ↗"],
     [".shop-back", "← BACK TO OBJECTS"],
     [".detail-options > span", "FINISH"],
-    [".shop-add-button", "ADD TO BAG ↗"],
-    [".cart-panel-head b", "YOUR BAG"],
+    [".shop-add-button", "ADD TO BAG <span>↗</span>", true],
+    [".cart-panel-head b", "YOUR BAG <span id=\"shop-cart-total-count\">0</span>", true],
     [".cart-panel-foot > span", "SUBTOTAL"],
     ["#shop-continue-shopping", "CONTINUE EXPLORING"],
     [".shop-demo-foot span:first-child", "DESIGNED TO FEEL DIFFERENT."],
@@ -162,6 +162,25 @@
       [".error-actions a", ["Back to home", "Explore selected work", "Contact me"]]
     ]
   };
+  const persianPlaygroundCopy = [
+    [".shop-nav-links span", ["تازه‌ها", "محصولات", "داستان‌ها"]],
+    [".shop-overline", "انتخاب روزمره / ۱۴۰۵"],
+    [".shop-title", "اشیایی با<br><em>شخصیت.</em>", true],
+    ["#shop-cart-trigger", "سبد خرید"],
+    [".shop-result-count", "۰۴ محصول"],
+    [".shop-view-switch button", ["دسکتاپ", "موبایل"]],
+    [".shop-categories button", ["همه محصولات <span>۰۴</span>", "خانه", "تکنولوژی", "پوشیدنی"], true],
+    [".product-quick", "مشاهده سریع ↗"],
+    [".shop-back", "← بازگشت به محصولات"],
+    [".detail-options > span", "رنگ و جنس"],
+    [".shop-add-button", "افزودن به سبد <span>↗</span>", true],
+    [".cart-panel-head b", "سبد خرید <span id=\"shop-cart-total-count\">۰</span>", true],
+    [".cart-panel-foot > span", "جمع جزء"],
+    ["#shop-continue-shopping", "ادامه مشاهده محصولات"],
+    [".shop-demo-foot span:first-child", "طراحی برای تجربه‌ای متفاوت."],
+    [".shop-demo-foot span:last-child", "۰۱ — ۰۴ · فرم استودیو"],
+    ["#preview-selection", "یک محصول را انتخاب کن"]
+  ];
   const pageTitles = { "index.html":"R Studio | Digital experiences for what’s next", "about.html":"About | R Studio", "services.html":"Services | R Studio", "portfolio.html":"Selected work | R Studio", "contact.html":"Contact | R Studio", "review.html":"Share your feedback | R Studio", "404.html":"Page not found | R Studio" };
 
   function setValue(selector, value, mode) {
@@ -234,6 +253,7 @@
       document.body.appendChild(toggle);
     }
     if (localStorage.getItem("r-studio-language") === "en") applyLanguage("en");
+    else persianPlaygroundCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
