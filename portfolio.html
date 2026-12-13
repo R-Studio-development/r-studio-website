@@ -89,6 +89,7 @@
         const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('portfolioContainer');
+            const isEnglish = document.documentElement.lang === "en";
             if (!container) return;
 
             try {
@@ -113,24 +114,24 @@
                                 
                                 ${project.challenge ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-exclamation-circle"></i> چالش</h4>
+                                    <h4><i class="fas fa-exclamation-circle"></i> ${isEnglish ? "Challenge" : "چالش"}</h4>
                                     <p>${escapeHTML(project.challenge)}</p>
                                 </div>` : ''}
 
                                 ${project.solution ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-lightbulb"></i> راه‌حل</h4>
+                                    <h4><i class="fas fa-lightbulb"></i> ${isEnglish ? "Approach" : "راه‌حل"}</h4>
                                     <p>${escapeHTML(project.solution)}</p>
                                 </div>` : ''}
 
                                 ${project.result ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-chart-line"></i> نتیجه</h4>
+                                    <h4><i class="fas fa-chart-line"></i> ${isEnglish ? "Outcome" : "نتیجه"}</h4>
                                     <p>${escapeHTML(project.result)}</p>
                                 </div>` : ''}
 
                                 <div class="case-tags">${tags}</div>
-                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn">${isEnglish ? "View live website" : "مشاهده سایت زنده"}</a>
                             </div>
                         `;
                         container.appendChild(block);
