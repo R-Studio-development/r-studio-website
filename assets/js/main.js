@@ -111,77 +111,102 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Interactive hero playground: real state changes, not a decorative animation.
+    // Interactive commerce playground: browse, configure, add to bag and switch viewport.
     const playground = document.getElementById("hero-playground");
     if (playground) {
         const stage = playground.querySelector(".playground-stage");
         const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
         const themeButtons = playground.querySelectorAll(".theme-swatch");
-        const cards = playground.querySelectorAll(".preview-card");
-        const selection = document.getElementById("preview-selection");
         const remix = document.getElementById("playground-remix");
         const isEnglish = document.documentElement.lang === "en";
         playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
-        const copy = {
-            store: { fa: ["ایده‌هایت را<br>قابل لمس کن.", "فراتر از معمول", "شروع کن"], en: ["Make your<br>ideas tangible.", "BEYOND ORDINARY", "GET STARTED"] },
-            portfolio: { fa: ["کارهایت<br>حرف می‌زنند.", "داستان هر پروژه", "دیدن پروژه‌ها"], en: ["Let your work<br>speak louder.", "THE WORK / THE STORY", "EXPLORE WORK"] },
-            studio: { fa: ["متفاوت فکر کن.<br>متفاوت بساز.", "آینده را طراحی کن", "بیشتر بدان"], en: ["Think different.<br>Build different.", "DESIGN THE FUTURE", "DISCOVER MORE"] }
-        };
-        let currentLayout = "store";
-        let remixCount = 0;
-        const applyLayout = layout => {
-            currentLayout = layout;
-            stage.dataset.layout = layout;
-            const content = copy[layout][isEnglish ? "en" : "fa"];
-            playground.querySelector(".preview-headline").innerHTML = content[0];
-            playground.querySelector(".preview-kicker").textContent = content[1];
-            playground.querySelector(".preview-cta").innerHTML = content[2] + " <b>↗</b>";
-            layoutButtons.forEach(button => {
-                const active = button.dataset.layout === layout;
-                button.classList.toggle("is-active", active);
-                button.setAttribute("aria-pressed", String(active));
+        const products = [
+            {name:"Arc Lounge Chair",category:"living",label:"Living / 01",price:420,description:"A sculptural silhouette made for slow afternoons and long conversations.",finish:["Sand","Ink","Moss"]},
+            {name:"Mono Speaker",category:"tech",label:"Tech / 02",price:185,description:"Small in footprint. Big on atmosphere. Sound, stripped back to its essentials.",finish:["Cloud","Graphite","Cobalt"]},
+            {name:"Halo Table Light",category:"living",label:"Living / 03",price:240,description:"A soft, ambient glow with a shape that feels quietly unexpected.",finish:["Ivory","Black","Amber"]},
+            {name:"Everyday Tote",category:"wear",label:"Wear / 04",price:68,description:"An uncomplicated everyday companion, thoughtfully made to go everywhere.",finish:["Natural","Onyx","Olive"]}
+        ];
+        const grid=document.getElementById("shop-product-grid"), detail=document.getElementById("shop-product-detail"), cartPanel=document.getElementById("shop-cart-panel");
+        const cart={}, selectedFinish={}, qtyOutput=document.getElementById("shop-qty");
+        let activeProduct=0, quantity=1, activeCategory="all", cartOpen=false;
+        const money=value=>"$ "+value.toLocaleString("en-US");
+        const renderGrid=()=>{
+            let visible=0;
+            grid.querySelectorAll(".shop-product").forEach(card=>{
+                const product=products[Number(card.dataset.product)], show=activeCategory==="all"||product.category===activeCategory;
+                card.hidden=!show; if(show) visible++;
             });
-            if (selection) selection.textContent = isEnglish ? "EXPERIENCE: " + layout.toUpperCase() : "تجربه: " + ({store:"فروشگاه",portfolio:"نمونه‌کار",studio:"استودیو"}[layout]);
+            document.getElementById("shop-result-count").textContent=String(visible).padStart(2,"0")+" OBJECTS";
+            playground.querySelectorAll("[data-category]").forEach(button=>{const active=button.dataset.category===activeCategory;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
         };
-        const applyTheme = theme => {
-            stage.dataset.theme = theme;
-            playground.dataset.theme = theme;
-            themeButtons.forEach(button => {
-                const active = button.dataset.theme === theme;
-                button.classList.toggle("is-active", active);
-                button.setAttribute("aria-pressed", String(active));
-            });
+        const openProduct=index=>{
+            activeProduct=index; quantity=1; const product=products[index];
+            document.getElementById("detail-name").textContent=product.name;
+            document.getElementById("detail-category").textContent=product.label.toUpperCase();
+            document.getElementById("detail-description").textContent=product.description;
+            document.getElementById("detail-price").textContent=money(product.price);
+            document.getElementById("detail-art").className="detail-art product-art art-"+["chair","speaker","lamp","bag"][index];
+            qtyOutput.textContent=quantity;
+            playground.querySelectorAll(".shop-product").forEach(card=>card.classList.toggle("is-picked",Number(card.dataset.product)===index));
+            const swatches=document.getElementById("detail-swatches");
+            swatches.querySelectorAll("button").forEach((button,i)=>{button.classList.toggle("is-active",i===(selectedFinish[index]||0));button.setAttribute("aria-label",product.finish[i]);});
+            document.getElementById("shop-feedback").textContent="";
+            grid.hidden=true; detail.hidden=false; cartPanel.hidden=true; cartOpen=false;
+            document.getElementById("preview-selection").textContent="VIEWING / "+product.name.toUpperCase();
         };
-        layoutButtons.forEach(button => button.addEventListener("click", () => applyLayout(button.dataset.layout)));
-        themeButtons.forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.theme)));
-        cards.forEach((card, index) => {
-            card.setAttribute("tabindex", "0");
-            card.setAttribute("role", "button");
-            card.setAttribute("aria-label", (isEnglish ? "Select design element " : "انتخاب جزء طراحی ") + (index + 1));
-            const selectCard = () => {
-                cards.forEach(item => item.classList.toggle("is-selected", item === card));
-                if (selection) selection.textContent = isEnglish ? "ELEMENT 0" + (index + 1) + " / SELECTED" : "جزء " + (index + 1) + " انتخاب شد";
-            };
-            card.addEventListener("click", selectCard);
-            card.addEventListener("keydown", event => {
-                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCard(); }
-            });
+        const renderCart=()=>{
+            const entries=Object.entries(cart).filter(([,item])=>item.qty>0);
+            const count=entries.reduce((sum,[,item])=>sum+item.qty,0), subtotal=entries.reduce((sum,[,item])=>sum+item.qty*item.price,0);
+            document.getElementById("shop-cart-count").textContent=count;
+            document.getElementById("shop-cart-total-count").textContent=count;
+            document.getElementById("shop-cart-subtotal").textContent=money(subtotal);
+            const target=document.getElementById("shop-cart-items");
+            target.innerHTML=entries.length?entries.map(([key,item])=>'<div class="cart-line"><span class="cart-line-art art-'+["chair","speaker","lamp","bag"][item.index]+'"></span><span><b>'+item.name+'</b><small>'+item.finish+' · Qty '+item.qty+'</small></span><strong>'+money(item.qty*item.price)+'</strong><button type="button" data-remove="'+key+'" aria-label="Remove '+item.name+'">×</button></div>').join(""):'<p>Your bag is waiting for something good.</p>';
+            target.querySelectorAll("[data-remove]").forEach(button=>button.addEventListener("click",()=>{delete cart[button.dataset.remove];renderCart();}));
+        };
+        const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
+        grid.querySelectorAll(".shop-product").forEach(card=>card.addEventListener("click",()=>openProduct(Number(card.dataset.product))));
+        playground.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{activeCategory=button.dataset.category;renderGrid();}));
+        document.getElementById("shop-back").addEventListener("click",()=>{detail.hidden=true;grid.hidden=false;document.getElementById("preview-selection").textContent="SELECT AN OBJECT";});
+        document.getElementById("shop-qty-minus").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyOutput.textContent=quantity;});
+        document.getElementById("shop-qty-plus").addEventListener("click",()=>{quantity=Math.min(9,quantity+1);qtyOutput.textContent=quantity;});
+        document.getElementById("detail-swatches").querySelectorAll("button").forEach((button,index)=>button.addEventListener("click",()=>{selectedFinish[activeProduct]=index;document.querySelectorAll("#detail-swatches button").forEach((item,i)=>item.classList.toggle("is-active",i===index));}));
+        document.getElementById("shop-add-button").addEventListener("click",()=>{
+            const product=products[activeProduct], finish=product.finish[selectedFinish[activeProduct]||0], key=activeProduct+"-"+finish;
+            if(!cart[key])cart[key]={...product,index:activeProduct,finish,qty:0};
+            cart[key].qty+=quantity;renderCart();
+            document.getElementById("shop-feedback").textContent=quantity+" × "+product.name+" ADDED TO YOUR BAG";
+            document.getElementById("preview-selection").textContent="BAG UPDATED / "+document.getElementById("shop-cart-count").textContent+" ITEMS";
         });
-        if (remix) remix.addEventListener("click", () => {
-            remixCount++;
-            const layouts = ["store", "portfolio", "studio"];
-            const themes = ["cyan", "violet", "lime"];
-            applyLayout(layouts[(layouts.indexOf(currentLayout) + 1 + (remixCount % 2)) % layouts.length]);
-            applyTheme(themes[remixCount % themes.length]);
-            const cardOrder = Array.from(playground.querySelectorAll(".preview-card"));
-            cardOrder.forEach(card => card.classList.remove("is-selected"));
-            if (selection) selection.textContent = isEnglish ? "NEW COMBINATION / " + String(remixCount).padStart(2, "0") : "ترکیب تازه / " + String(remixCount).padStart(2, "0");
-            playground.classList.remove("is-remixing");
-            void playground.offsetWidth;
-            playground.classList.add("is-remixing");
+        document.getElementById("shop-cart-trigger").addEventListener("click",()=>{detail.hidden=true;grid.hidden=true;cartPanel.hidden=false;cartOpen=true;});
+        document.getElementById("shop-cart-close").addEventListener("click",()=>{cartPanel.hidden=true;cartOpen=false;grid.hidden=false;});
+        document.getElementById("shop-continue-shopping").addEventListener("click",()=>{cartPanel.hidden=true;cartOpen=false;grid.hidden=false;});
+        playground.querySelectorAll("[data-device]").forEach(button=>button.addEventListener("click",()=>{
+            const mobile=button.dataset.device==="mobile";playground.classList.toggle("is-mobile-preview",mobile);
+            playground.querySelectorAll("[data-device]").forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+        }));
+        layoutButtons.forEach(button=>button.addEventListener("click",()=>{
+            const layout=button.dataset.layout;stage.dataset.layout=layout;
+            layoutButtons.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+            const copy={store:"STORE EXPERIENCE",portfolio:"PORTFOLIO MODE",studio:"STUDIO MODE"};
+            document.getElementById("preview-selection").textContent=copy[layout];
+            if(layout!=="store"){activeCategory=layout==="portfolio"?"living":"tech";renderGrid();}else{activeCategory="all";renderGrid();}
+        }));
+        themeButtons.forEach(button=>button.addEventListener("click",()=>{
+            const theme=button.dataset.theme;stage.dataset.theme=theme;playground.dataset.theme=theme;
+            themeButtons.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+        }));
+        if(remix)remix.addEventListener("click",()=>{
+            const themes=["cyan","violet","lime"],layouts=["store","portfolio","studio"];
+            const theme=themes[Math.floor(Math.random()*themes.length)],layout=layouts[Math.floor(Math.random()*layouts.length)];
+            stage.dataset.theme=theme;playground.dataset.theme=theme;stage.dataset.layout=layout;
+            themeButtons.forEach(item=>{const active=item.dataset.theme===theme;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+            layoutButtons.forEach(item=>{const active=item.dataset.layout===layout;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+            activeCategory=layout==="store"?"all":layout==="portfolio"?"living":"tech";renderGrid();
+            playground.classList.remove("is-remixing");void playground.offsetWidth;playground.classList.add("is-remixing");
+            document.getElementById("preview-selection").textContent="NEW EXPERIENCE / "+layout.toUpperCase();
         });
-        applyLayout("store");
-        applyTheme("cyan");
+        renderGrid();renderCart();
     }
 
     // Lightweight reveal, with a no-observer fallback
