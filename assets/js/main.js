@@ -22,30 +22,51 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Homepage typing line
+    // Homepage typing line — switch copy immediately when the site language changes.
     const typedSpan = document.getElementById("typed-text");
     if (typedSpan) {
-        const texts = document.documentElement.lang === "en" ? ["Custom websites for ambitious brands", "Modern design. Thoughtful engineering.", "Digital experiences that stay memorable."] : ["سایت اختصاصی برای برند شما", "طراحی مدرن، سریع و هدفمند", "تجربه‌ای که ماندگار می‌شود"];
-        let index = 0, charIndex = 0, deleting = false;
-        const typeEffect = () => {
+        const copy = {
+            en: ["Custom websites for ambitious brands", "Modern design. Thoughtful engineering.", "Digital experiences that stay memorable."],
+            fa: ["سایت اختصاصی برای برند شما", "طراحی مدرن، سریع و هدفمند", "تجربه‌ای که ماندگار می‌شود"]
+        };
+        let texts = copy[document.documentElement.lang === "en" ? "en" : "fa"];
+        let index = 0, charIndex = 0, deleting = false, generation = 0;
+        const schedule = (delay, runId) => window.setTimeout(() => {
+            if (runId === generation) typeEffect(runId);
+        }, delay);
+        const typeEffect = runId => {
+            if (runId !== generation) return;
             const current = texts[index];
             typedSpan.textContent = current.substring(0, charIndex + (deleting ? 0 : 1));
             charIndex += deleting ? -1 : 1;
             if (!deleting && charIndex >= current.length) {
                 deleting = true;
-                window.setTimeout(typeEffect, 1900);
+                schedule(1900, runId);
                 return;
             }
             if (deleting && charIndex <= 0) {
                 deleting = false;
                 index = (index + 1) % texts.length;
-                window.setTimeout(typeEffect, 450);
+                schedule(450, runId);
                 return;
             }
-            window.setTimeout(typeEffect, deleting ? 38 : 72);
+            schedule(deleting ? 38 : 72, runId);
         };
-        if (prefersReducedMotion) typedSpan.textContent = texts[0];
-        else typeEffect();
+        const setTypingLanguage = language => {
+            generation++;
+            texts = copy[language] || copy.fa;
+            index = 0;
+            charIndex = 0;
+            deleting = false;
+            const runId = generation;
+            typedSpan.textContent = "";
+            if (prefersReducedMotion) typedSpan.textContent = texts[0];
+            else typeEffect(runId);
+        };
+        document.addEventListener("r-studio:languagechange", event => {
+            setTypingLanguage(event.detail?.language || (document.documentElement.lang === "en" ? "en" : "fa"));
+        });
+        setTypingLanguage(document.documentElement.lang === "en" ? "en" : "fa");
     }
 
     // Compact glass navigation on scroll
