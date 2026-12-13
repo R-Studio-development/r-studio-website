@@ -85,6 +85,8 @@
     document.documentElement.lang = isEnglish ? "en" : "fa";
     document.documentElement.dir = isEnglish ? "ltr" : "rtl";
     document.body.classList.toggle("is-english", isEnglish);
+    const menuButton = document.querySelector(".hamburger");
+    if (menuButton) menuButton.setAttribute("aria-label", isEnglish ? "Open menu" : "باز کردن منو");
     if (isEnglish && pageTitles[page]) document.title = pageTitles[page];
     document.querySelectorAll(".nav-links a").forEach(link => {
       const key = link.getAttribute("href");
