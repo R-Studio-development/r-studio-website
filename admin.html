@@ -227,7 +227,7 @@
                         : `<button class="action-btn btn-approve" onclick="updateMessage(${m.id}, 'read')">علامت خوانده‌شده</button>`;
                     
                     // دکمه واتساپ
-                    const rawPhone = String(m.phone || '').replace(/\\D/g, '');
+                    const rawPhone = String(m.phone || '').replace(/\D/g, '');
                     const waNumber = rawPhone ? (rawPhone.startsWith('0') ? '98' + rawPhone.slice(1) : rawPhone) : '';
                     const waBtn = waNumber 
                         ? `<a href="https://wa.me/${waNumber}?text=${encodeURIComponent('سلام ' + String(m.name || '') + ' عزیز')}، در پاسخ به پیام شما در سایت R Studio..." target="_blank" class="action-btn btn-whatsapp">واتساپ</a>`
