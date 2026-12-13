@@ -188,6 +188,10 @@
     <script src="assets/js/main.js"></script>
     <!-- Load Testimonials -->
     <script>
+        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
+        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('testimonials-container');
             if (!container) return;
@@ -205,11 +209,11 @@
                         // اینجا از review.business استفاده شده است
                         card.innerHTML = `
                             <i class="fas fa-quote-right quote-icon"></i>
-                            <p class="testimonial-text">${review.review}</p>
+                            <p class="testimonial-text">${escapeHTML(review.review)}</p>
                             <div class="testimonial-author">
                                 <div class="author-info">
-                                    <h4>${review.name}</h4>
-                                    <span>${review.business}</span>
+                                    <h4>${escapeHTML(review.name)}</h4>
+                                    <span>${escapeHTML(review.business)}</span>
                                 </div>
                             </div>
                         `;
@@ -241,15 +245,15 @@
                         const card = document.createElement('div');
                         card.className = 'portfolio-item';
                         
-                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') : '';
+                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
                         
                         card.innerHTML = `
-                            <img src="${project.image_url}" alt="${project.title}" class="portfolio-img">
+                            <img src="${safeURL(project.image_url)}" alt="${escapeHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             <div class="portfolio-info">
-                                <h3>${project.title}</h3>
-                                <p>${project.description}</p>
+                                <h3>${escapeHTML(project.title)}</h3>
+                                <p>${escapeHTML(project.description)}</p>
                                 <div class="portfolio-tags">${tags}</div>
-                                <a href="${project.live_url}" target="_blank" class="btn btn-outline">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">مشاهده سایت زنده</a>
                             </div>
                         `;
                         container.appendChild(card);
