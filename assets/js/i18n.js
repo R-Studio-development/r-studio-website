@@ -6,7 +6,6 @@
   };
   const pageCopy = {
     "index.html": [
-      [".hero-text h1", "Don't just browse.<br><span class='highlight'>Make something.</span>", true],
       [".hero-text > p", "Make a few choices and watch a digital experience take shape. This isn't just a mockup — it's your playground."],
       [".hero-text .btn", "Let's build your idea"],
       [".section-title", ["What I do", "Selected work", "Client feedback"]],
