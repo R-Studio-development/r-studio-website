@@ -310,7 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("shop-cart-total-count").textContent=count;
             document.getElementById("shop-cart-subtotal").textContent=money(subtotal);
             const target=document.getElementById("shop-cart-items");
-            target.innerHTML=entries.length?entries.map(([key,item])=>'<div class="cart-line"><span class="cart-line-art art-'+["chair","speaker","lamp","bag"][item.index]+'"></span><span><b>'+item.name+'</b><small>'+item.finish+' · Qty '+item.qty+'</small></span><strong>'+money(item.qty*item.price)+'</strong><button type="button" data-remove="'+key+'" aria-label="Remove '+item.name+'">×</button></div>').join(""):'<p>Your bag is waiting for something good.</p>';
+            target.innerHTML=entries.length?entries.map(([key,item])=>'<div class="cart-line"><span class="cart-line-art art-'+["chair","speaker","lamp","bag"][item.index]+'"></span><span><b>'+productName(item)+'</b><small>'+item.finish+' · Qty '+item.qty+'</small></span><strong>'+money(item.qty*item.price)+'</strong><button type="button" data-remove="'+key+'" aria-label="Remove '+item.name+'">×</button></div>').join(""):(isEnglish?'<p>Your bag is waiting for something good.</p>':'<p>سبد خریدت منتظر انتخاب توست.</p>');
             target.querySelectorAll("[data-remove]").forEach(button=>button.addEventListener("click",()=>{delete cart[button.dataset.remove];renderCart();}));
         };
         const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
