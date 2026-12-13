@@ -121,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const selection = document.getElementById("preview-selection");
         const remix = document.getElementById("playground-remix");
         const isEnglish = document.documentElement.lang === "en";
+        playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
         const copy = {
             store: { fa: ["ایده‌هایت را<br>قابل لمس کن.", "فراتر از معمول", "شروع کن"], en: ["Make your<br>ideas tangible.", "BEYOND ORDINARY", "GET STARTED"] },
             portfolio: { fa: ["کارهایت<br>حرف می‌زنند.", "داستان هر پروژه", "دیدن پروژه‌ها"], en: ["Let your work<br>speak louder.", "THE WORK / THE STORY", "EXPLORE WORK"] },
