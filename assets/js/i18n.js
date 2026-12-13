@@ -6,9 +6,9 @@
   };
   const pageCopy = {
     "index.html": [
-      [".hero-text h1", "Web design for <span class='highlight'>what's next</span>", true],
-      [".hero-text > p", "Fast, distinctive websites engineered to move your business forward."],
-      [".hero-text .btn", "Start a project"],
+      [".hero-text h1", "Don't just browse.<br><span class='highlight'>Make something.</span>", true],
+      [".hero-text > p", "Make a few choices and watch a digital experience take shape. This isn't just a mockup — it's your playground."],
+      [".hero-text .btn", "Let's build your idea"],
       [".section-title", ["What I do", "Selected work", "Client feedback"]],
       [".section-subtitle", ["Strategy, design and development — built around your brand.", "A closer look at selected digital projects.", "Trust is the best measure of good work."]],
       [".grid-3 .card h3", ["E-commerce websites", "Brand & showcase websites", "Website redesign"]],
