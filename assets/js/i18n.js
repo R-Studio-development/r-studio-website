@@ -278,7 +278,7 @@
       document.body.appendChild(toggle);
     }
     if (localStorage.getItem("r-studio-language") === "en") applyLanguage("en");
-    else persianPlaygroundCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode));
+    else { persianPlaygroundCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode)); applyPlaygroundAria(false); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
