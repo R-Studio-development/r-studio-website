@@ -195,6 +195,7 @@
         const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('testimonials-container');
+            const isEnglish = document.documentElement.lang === "en";
             if (!container) return;
 
             try {
@@ -254,7 +255,7 @@
                                 <h3>${escapeHTML(project.title)}</h3>
                                 <p>${escapeHTML(project.description)}</p>
                                 <div class="portfolio-tags">${tags}</div>
-                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${isEnglish ? "View live website" : "مشاهده سایت زنده"}</a>
                             </div>
                         `;
                         container.appendChild(card);
