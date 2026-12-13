@@ -94,7 +94,7 @@
                     e.preventDefault();
                     const btn = form.querySelector('button[type="submit"]');
                     const originalText = btn.textContent;
-                    btn.textContent = 'در حال ارسال...';
+                    btn.textContent = document.documentElement.lang === 'en' ? 'Sending...' : 'در حال ارسال...';
                     btn.disabled = true;
 
                     const formData = new FormData(form);
@@ -123,11 +123,11 @@
                         const dbSuccess = results[1].status === 'fulfilled' && results[1].value.ok;
 
                         if (emailSuccess || dbSuccess) {
-                            btn.textContent = '✓ پیام شما ارسال شد';
+                            btn.textContent = document.documentElement.lang === 'en' ? '✓ Message sent' : '✓ پیام شما ارسال شد';
                             btn.style.background = '#28a745';
                             form.reset();
                         } else {
-                            btn.textContent = 'خطا در ارسال';
+                            btn.textContent = document.documentElement.lang === 'en' ? 'Sending failed' : 'خطا در ارسال';
                             btn.style.background = '#dc3545';
                         }
                         
