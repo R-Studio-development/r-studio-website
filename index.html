@@ -281,11 +281,11 @@
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">No reviews yet. Be the first!</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>';
                 }
             } catch (error) {
                 console.error("Error loading reviews:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نظرات.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">Could not load reviews.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نظرات.</p>';
             }
         });
     </script>
@@ -320,11 +320,11 @@
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز پروژه‌ای ثبت نشده است.</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">No projects have been added yet.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز پروژه‌ای ثبت نشده است.</p>';
                 }
             } catch (error) {
                 console.error("Error loading portfolio:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نمونه‌کارها.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">Could not load selected work.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نمونه‌کارها.</p>';
             }
         });
     </script>
