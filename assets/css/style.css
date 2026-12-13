@@ -1157,3 +1157,49 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
   .hero-playground.is-drag-mode .playground-stage .shop-categories,
   .hero-playground.is-drag-mode .playground-stage .shop-product { transition: none; }
 }
+
+
+/* ===== LAYERED PAGE TRANSITIONS =====
+   Each content panel rises over the previous one, like a new page being
+   placed on top. Native scrolling remains in control; no scroll hijacking. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .hero-playground-section {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 100svh;
+    box-shadow: 0 -18px 55px rgba(0,0,0,.12);
+  }
+  .scroll-stack-panel {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    box-shadow: 0 -24px 70px rgba(0,0,0,.34);
+    border-top: 1px solid rgba(139,165,255,.16);
+  }
+  .stack-services { z-index: 2; background: #0B1730; }
+  .stack-portfolio { z-index: 3; background: #132240 !important; }
+  .stack-testimonials { z-index: 4; background: #0B1730; }
+  .stack-footer { z-index: 5; min-height: 100svh; }
+  .scroll-stack-panel > .container { width: 100%; }
+  .scroll-stack-panel .section-subtitle { margin-bottom: clamp(28px,4vh,56px); }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  .hero-playground-section, .scroll-stack-panel {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 768px) {
+  .hero-playground-section, .scroll-stack-panel {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    box-shadow: none;
+  }
+}
