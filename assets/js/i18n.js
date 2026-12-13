@@ -27,7 +27,7 @@
     "about.html": [
       [".about-text h2", "I'm <span style='color:var(--cyan)'>Armin Rahmani</span>", true],
       [".about-text p", ["Founder of R Studio. I create digital experiences that balance visual character with real-world performance. A website should be more than code — it should be your brand's strongest storefront.", "I build fast, responsive websites with a focus on custom design, search visibility and a clear user journey."]],
-      [".about-features li", ["Custom design and development — no generic templates", "E-commerce and multilingual website experience", "A strong focus on performance, SEO and user experience"]],
+      [".about-features li", ["<i class=\"fas fa-check-circle\"></i> Custom design and development — no generic templates", "<i class=\"fas fa-check-circle\"></i> E-commerce and multilingual website experience", "<i class=\"fas fa-check-circle\"></i> A strong focus on performance, SEO and user experience"], true],
       [".process-wrapper h3", "How I work"],
       [".process-wrapper > p", "A clear process, from the first conversation to launch."],
       [".process-step h4", ["Discovery & strategy", "Design & approval", "Development & testing", "Launch & support"]],
