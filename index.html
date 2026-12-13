@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="R Studio | طراحی وب برای فردا">
     <meta name="twitter:description" content="سایت‌های اختصاصی، سریع و مدرن برای رشد کسب‌وکار شما.">
     <meta name="twitter:image" content="https://r-studio-design.ir/assets/img/logo-gold.png">
-    <meta name="description" content="استودیو طراحی آر - طراحی و پیاده‌سازی سایت‌های اختصاصی، فروشگاهی و برندینگ بدون قالب آماده.">
+    <link rel="canonical" href="https://r-studio-design.ir/">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 
@@ -57,7 +57,7 @@
     <nav class="navbar">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="assets/img/logo-gold.png" alt="R Studio">
+                <span class="brand-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span>
             </a>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">خانه</a></li>
@@ -70,26 +70,92 @@
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-fullwidth">
+    <!-- Interactive Hero Playground -->
+    <section class="hero hero-playground-section">
+        <div class="hero-shell">
             <div class="hero-text">
-                <h1>طراحی وب برای <span class="highlight">فردا</span></h1>
-                <div class="typing-wrapper">
-                    <span id="typed-text"></span><span class="cursor">|</span>
+                <span class="hero-eyebrow"><i></i><span data-fa="استودیوی تجربه‌های دیجیتال" data-en="DIGITAL EXPERIENCE STUDIO">استودیوی تجربه‌های دیجیتال</span></span>
+                <h1 class="hero-main-title"><span class="hero-title-fa" lang="fa">فقط تماشا نکن؛<br><span class="highlight">خلقش کن.</span></span><span class="hero-title-en" lang="en">Don’t just browse.<br><span class="highlight">Create.</span></span></h1>
+                <div class="typing-wrapper"><span id="typed-text"></span><span class="cursor">|</span></div>
+                <p data-fa="چند انتخاب ساده کن و ببین یک تجربه دیجیتال چطور جلوی چشم‌هایت شکل می‌گیرد. این فقط یک پیش‌نمایش نیست؛ زمین بازی توست." data-en="Make a few choices and watch a digital experience take shape. This isn't just a mockup — it's your playground.">چند انتخاب ساده کن و ببین یک تجربه دیجیتال چطور جلوی چشم‌هایت شکل می‌گیرد. این فقط یک پیش‌نمایش نیست؛ زمین بازی توست.</p>
+                <div class="hero-actions">
+                    <a href="contact.html" class="btn" data-fa="ایده‌ات را به واقعیت تبدیل کنیم" data-en="Let's build your idea">ایده‌ات را به واقعیت تبدیل کنیم</a>
+                    <a href="portfolio.html" class="hero-text-link" data-fa="دیدن پروژه‌های واقعی" data-en="Explore real projects">دیدن پروژه‌های واقعی</a>
                 </div>
-                <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; max-width: 500px; line-height: 1.8;">سایت‌هایی سریع، مدرن و کاملاً اختصاصی برای رشد کسب‌وکار شما.</p>
-                <a href="contact.html" class="btn">شروع پروژه</a>
+                <div class="hero-proof"><span class="proof-dot"></span><span data-fa="یک تجربه کوچک؛ نمونه‌ای از چیزی که می‌سازیم." data-en="A small taste of what we can build.">یک تجربه کوچک؛ نمونه‌ای از چیزی که می‌سازیم.</span></div>
             </div>
-            
-            <div class="hero-video">
-                <div id="lottie-hero" style="width: 100%; max-width: 600px;"></div>
+
+            <div class="hero-playground" id="hero-playground" aria-label="Interactive website design playground">
+                <div class="playground-chrome">
+                    <div class="chrome-dots"><i></i><i></i><i></i></div>
+                    <span>R.STUDIO / PLAYGROUND</span>
+                    <span class="live-indicator"><i></i> LIVE</span><button type="button" class="drag-mode-toggle" id="playground-drag-toggle" aria-pressed="false" data-fa="جابجایی اجزا" data-en="MOVE ELEMENTS">جابجایی اجزا</button><button type="button" class="drag-reset" id="playground-drag-reset" data-fa="بازنشانی" data-en="RESET">بازنشانی</button>
+                </div>
+                <div class="playground-stage" data-theme="cyan" data-layout="store">
+                    <div class="stage-grid"></div>
+                    <div class="playground-site shop-demo" id="playground-site">
+                        <div class="preview-nav shop-nav">
+                            <b class="preview-brand">FORM<span>.</span></b>
+                            <div class="shop-nav-links"><span>NEW IN</span><span>OBJECTS</span><span>STORIES</span></div>
+                            <button class="shop-cart-trigger" id="shop-cart-trigger" type="button" aria-label="Open shopping bag">BAG <b id="shop-cart-count">0</b></button>
+                        </div>
+                        <div class="shop-toolbar">
+                            <div><small class="shop-overline">THE EVERYDAY EDIT / 2026</small><h2 class="shop-title">Objects with<br><em>personality.</em></h2></div>
+                            <div class="shop-toolbar-side"><span class="shop-result-count" id="shop-result-count">04 OBJECTS</span><div class="shop-view-switch" role="group" aria-label="Preview size"><button type="button" class="is-active" data-device="desktop" aria-pressed="true">DESKTOP</button><button type="button" data-device="mobile" aria-pressed="false">MOBILE</button></div></div>
+                        </div>
+                        <div class="shop-categories" role="group" aria-label="Filter products">
+                            <button type="button" class="is-active" data-category="all">ALL OBJECTS <span>04</span></button>
+                            <button type="button" data-category="living">LIVING</button>
+                            <button type="button" data-category="tech">TECH</button>
+                            <button type="button" data-category="wear">WEAR</button>
+                        </div>
+                        <div class="shop-product-grid" id="shop-product-grid">
+                            <button class="shop-product" type="button" data-product="0"><span class="product-art art-chair"><i></i><b></b></span><span class="product-meta"><b>Arc Lounge Chair</b><small>Living / 01</small><strong>$ 420</strong></span><span class="product-quick">QUICK VIEW ↗</span></button>
+                            <button class="shop-product" type="button" data-product="1"><span class="product-art art-speaker"><i></i><b></b></span><span class="product-meta"><b>Mono Speaker</b><small>Tech / 02</small><strong>$ 185</strong></span><span class="product-quick">QUICK VIEW ↗</span></button>
+                            <button class="shop-product" type="button" data-product="2"><span class="product-art art-lamp"><i></i><b></b></span><span class="product-meta"><b>Halo Table Light</b><small>Living / 03</small><strong>$ 240</strong></span><span class="product-quick">QUICK VIEW ↗</span></button>
+                            <button class="shop-product" type="button" data-product="3"><span class="product-art art-bag"><i></i><b></b></span><span class="product-meta"><b>Everyday Tote</b><small>Wear / 04</small><strong>$ 68</strong></span><span class="product-quick">QUICK VIEW ↗</span></button>
+                        </div>
+                        <div class="shop-product-detail" id="shop-product-detail" hidden aria-live="polite">
+                            <button class="shop-back" id="shop-back" type="button">← BACK TO OBJECTS</button>
+                            <div class="detail-layout"><div class="detail-art product-art" id="detail-art"><i></i><b></b></div><div class="detail-copy"><small class="shop-overline" id="detail-category">LIVING / 01</small><h3 id="detail-name">Arc Lounge Chair</h3><p id="detail-description">A sculptural silhouette made for slow afternoons and long conversations.</p><strong class="detail-price" id="detail-price">$ 420</strong><div class="detail-options"><span>FINISH</span><div id="detail-swatches" class="detail-swatches"><button type="button" class="is-active" data-finish="0" aria-label="Sand"></button><button type="button" data-finish="1" aria-label="Ink"></button><button type="button" data-finish="2" aria-label="Moss"></button></div></div><div class="detail-buy-row"><div class="quantity-stepper"><button type="button" id="shop-qty-minus" aria-label="Decrease quantity">−</button><output id="shop-qty">1</output><button type="button" id="shop-qty-plus" aria-label="Increase quantity">+</button></div><button type="button" class="shop-add-button" id="shop-add-button">ADD TO BAG <span>↗</span></button></div><p class="shop-feedback" id="shop-feedback" aria-live="polite"></p></div></div>
+                        </div>
+                        <div class="shop-cart-panel" id="shop-cart-panel" hidden aria-live="polite"><div class="cart-panel-head"><b>YOUR BAG <span id="shop-cart-total-count">0</span></b><button type="button" id="shop-cart-close" aria-label="Close bag">×</button></div><div id="shop-cart-items" class="shop-cart-items"><p>Your bag is waiting for something good.</p></div><div class="cart-panel-foot"><span>SUBTOTAL</span><strong id="shop-cart-subtotal">$ 0</strong><button type="button" id="shop-continue-shopping">CONTINUE EXPLORING</button></div></div>
+                        <div class="shop-demo-foot"><span>DESIGNED TO FEEL DIFFERENT.</span><span>01 — 04 <i></i> FORM STUDIO</span></div>
+                        <div class="preview-selection" id="preview-selection" aria-live="polite">SELECT AN OBJECT</div>
+                    </div>
+                    <div class="playground-cursor cursor-one" aria-hidden="true"></div>
+                    <div class="playground-cursor cursor-two" aria-hidden="true"></div>
+                    <span class="stage-coordinate coordinate-a">35° 41' N</span>
+                    <span class="stage-coordinate coordinate-b">INTERACTIVE / 001</span>
+                </div>
+                <div class="playground-controls">
+                    <div class="control-group layout-controls">
+                        <span class="control-label" data-fa="نوع تجربه" data-en="EXPERIENCE">نوع تجربه</span>
+                        <div class="control-options" role="group" aria-label="Choose a website type">
+                            <button type="button" class="play-control is-active" data-layout="store" data-fa="فروشگاه" data-en="Store">فروشگاه</button>
+                            <button type="button" class="play-control" data-layout="portfolio" data-fa="نمونه‌کار" data-en="Portfolio">نمونه‌کار</button>
+                            <button type="button" class="play-control" data-layout="studio" data-fa="استودیو" data-en="Studio">استودیو</button>
+                        </div>
+                    </div>
+                    <div class="control-bottom-row">
+                        <div class="control-group">
+                            <span class="control-label" data-fa="رنگ‌بندی" data-en="COLOR SYSTEM">رنگ‌بندی</span>
+                            <div class="theme-options" role="group" aria-label="Choose a color theme">
+                                <button type="button" class="theme-swatch is-active" data-theme="cyan" aria-label="Cyan theme"></button>
+                                <button type="button" class="theme-swatch" data-theme="violet" aria-label="Violet theme"></button>
+                                <button type="button" class="theme-swatch" data-theme="lime" aria-label="Lime theme"></button>
+                            </div>
+                        </div>
+                        <button type="button" class="remix-button" id="playground-remix"><span>↻</span><span data-fa="غافلگیرم کن" data-en="Surprise me">غافلگیرم کن</span></button>
+                    </div>
+                    <p class="playground-hint" data-fa="روی کارت‌ها بزن، سبک را عوض کن و نتیجه را ببین." data-en="Tap the cards, switch the style and see what happens.">روی کارت‌ها بزن، سبک را عوض کن و نتیجه را ببین.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Services Summary -->
-    <section>
+    <section class="scroll-stack-panel stack-services">
         <div class="container">
             <h2 class="section-title">خدمات <span>من</span></h2>
             <p class="section-subtitle">طراحی و پیاده‌سازی اختصاصی، بدون قالب آماده</p>
@@ -114,7 +180,7 @@
     </section>
 
         <!-- Featured Portfolio -->
-    <section style="background: var(--bg-lighter);">
+    <section class="scroll-stack-panel stack-portfolio" style="background: var(--bg-lighter);">
         <div class="container">
             <h2 class="section-title">نمونه‌کارهای <span>اخیر</span></h2>
             <p class="section-subtitle">کیفیت، مهم‌تر از تعداد است</p>
@@ -128,7 +194,7 @@
     </section>
 
     <!-- Testimonials -->
-    <section id="testimonials">
+    <section id="testimonials" class="scroll-stack-panel stack-testimonials">
         <div class="container">
             <h2 class="section-title">نظر <span>مشتریان</span></h2>
             <p class="section-subtitle">اعتماد شما، بزرگترین سرمایه ماست</p>
@@ -142,7 +208,7 @@
     </section>
 
         <!-- Footer -->
-    <footer class="site-footer">
+    <footer class="site-footer scroll-stack-panel stack-footer">
         <div class="container">
             <div class="footer-cta">
                 <h3>پروژه بعدی شما، دغدغه بعدی من است.</h3>
@@ -163,7 +229,7 @@
                     <a href="contact.html">تماس</a>
                 </div>
                 <div class="footer-brand">
-                    <img src="assets/img/logo-gold.png" alt="R Studio" class="footer-logo">
+                    <span class="brand-wordmark footer-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span>
                     <p>طراحی وب برای فردا.</p>
                 </div>
             </div>
@@ -178,27 +244,17 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const lottieContainer = document.getElementById('lottie-hero');
-            if (lottieContainer) {
-                lottie.loadAnimation({
-                    container: lottieContainer,
-                    renderer: 'svg',
-                    loop: true,
-                    autoplay: true,
-                    path: 'assets/img/Simple-coding.json'
-                });
-            }
-        });
-    </script>
-    
     <!-- Load Testimonials -->
     <script>
+        const escapeReviewHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safePortfolioURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
+        const escapePortfolioHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('testimonials-container');
+            const isEnglish = document.documentElement.lang === "en";
             if (!container) return;
 
             try {
@@ -214,28 +270,29 @@
                         // اینجا از review.business استفاده شده است
                         card.innerHTML = `
                             <i class="fas fa-quote-right quote-icon"></i>
-                            <p class="testimonial-text">${review.review}</p>
+                            <p class="testimonial-text">${escapeReviewHTML(review.review)}</p>
                             <div class="testimonial-author">
                                 <div class="author-info">
-                                    <h4>${review.name}</h4>
-                                    <span>${review.business}</span>
+                                    <h4>${escapeHTML(review.name)}</h4>
+                                    <span>${escapeHTML(review.business)}</span>
                                 </div>
                             </div>
                         `;
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">No reviews yet. Be the first!</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>';
                 }
             } catch (error) {
                 console.error("Error loading reviews:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نظرات.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">Could not load reviews.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نظرات.</p>';
             }
         });
     </script>
         <!-- Load Home Portfolio -->
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
+            const isEnglish = document.documentElement.lang === "en";
             const container = document.getElementById('homePortfolioContainer');
             if (!container) return;
 
@@ -250,25 +307,25 @@
                         const card = document.createElement('div');
                         card.className = 'portfolio-item';
                         
-                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') : '';
+                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
                         
                         card.innerHTML = `
-                            <img src="${project.image_url}" alt="${project.title}" class="portfolio-img">
+                            <img src="${safePortfolioURL(project.image_url)}" alt="${escapePortfolioHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             <div class="portfolio-info">
-                                <h3>${project.title}</h3>
-                                <p>${project.description}</p>
+                                <h3>${escapeHTML(project.title)}</h3>
+                                <p>${escapeHTML(project.description)}</p>
                                 <div class="portfolio-tags">${tags}</div>
-                                <a href="${project.live_url}" target="_blank" class="btn btn-outline">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${isEnglish ? "View live website" : "مشاهده سایت زنده"}</a>
                             </div>
                         `;
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز پروژه‌ای ثبت نشده است.</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">No projects have been added yet.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">هنوز پروژه‌ای ثبت نشده است.</p>';
                 }
             } catch (error) {
                 console.error("Error loading portfolio:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نمونه‌کارها.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted); width: 100%;">Could not load selected work.</p>' : '<p style="text-align: center; color: var(--text-muted); width: 100%;">خطا در بارگذاری نمونه‌کارها.</p>';
             }
         });
     </script>

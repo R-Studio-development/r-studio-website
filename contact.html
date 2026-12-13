@@ -12,6 +12,7 @@
     <meta property="og:description" content="برای سفارش طراحی سایت و مشاوره با ما در تماس باشید.">
     <meta property="og:image" content="https://r-studio-design.ir/assets/img/logo-gold.png">
     <meta property="og:url" content="https://r-studio-design.ir/contact.html">
+    <link rel="canonical" href="https://r-studio-design.ir/contact.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -19,7 +20,7 @@
 
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/img/logo-gold.png" alt="R Studio"></a>
+            <a href="index.html" class="logo"><span class="brand-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span></a>
             <ul class="nav-links">
                 <li><a href="index.html">خانه</a></li>
                 <li><a href="portfolio.html">نمونه‌کارها</a></li>
@@ -72,7 +73,7 @@
 
     <footer>
         <div class="container">
-            <img src="assets/img/logo-gold.png" alt="R Studio" class="footer-logo">
+            <span class="brand-wordmark footer-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span>
             <p>&copy; ۲۰۲۴ R Studio | تمامی حقوق محفوظ است.</p>
         </div>
     </footer>
@@ -81,6 +82,7 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
     
     <!-- Contact Form Script -->
@@ -92,7 +94,7 @@
                     e.preventDefault();
                     const btn = form.querySelector('button[type="submit"]');
                     const originalText = btn.textContent;
-                    btn.textContent = 'در حال ارسال...';
+                    btn.textContent = document.documentElement.lang === 'en' ? 'Sending...' : 'در حال ارسال...';
                     btn.disabled = true;
 
                     const formData = new FormData(form);
@@ -121,11 +123,11 @@
                         const dbSuccess = results[1].status === 'fulfilled' && results[1].value.ok;
 
                         if (emailSuccess || dbSuccess) {
-                            btn.textContent = '✓ پیام شما ارسال شد';
+                            btn.textContent = document.documentElement.lang === 'en' ? '✓ Message sent' : '✓ پیام شما ارسال شد';
                             btn.style.background = '#28a745';
                             form.reset();
                         } else {
-                            btn.textContent = 'خطا در ارسال';
+                            btn.textContent = document.documentElement.lang === 'en' ? 'Sending failed' : 'خطا در ارسال';
                             btn.style.background = '#dc3545';
                         }
                         

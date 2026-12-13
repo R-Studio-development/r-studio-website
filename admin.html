@@ -82,6 +82,8 @@
 
     <script>
         let adminPassword = '';
+        const escapeHTML = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+        const safeURL = value => { try { const url = new URL(String(value ?? ''), window.location.origin); return ['http:','https:'].includes(url.protocol) ? url.href : '#'; } catch { return '#'; } };
 
         function login() {
             const pass = document.getElementById('adminPassword').value;
@@ -138,9 +140,9 @@
                         : `<button class="action-btn btn-approve" onclick="updateReview(${r.id}, 1)">تأیید</button>`;
                     
                     html += `<tr>
-                        <td>${r.name}</td>
-                        <td>${r.business || '-'}</td>
-                        <td>${r.review}</td>
+                        <td>${escapeHTML(r.name)}</td>
+                        <td>${escapeHTML(r.business || '-')}</td>
+                        <td>${escapeHTML(r.review)}</td>
                         <td>${status}</td>
                         <td>${approveBtn}<button class="action-btn btn-delete" onclick="updateReview(${r.id}, -1)">حذف</button></td>
                     </tr>`;
@@ -225,19 +227,20 @@
                         : `<button class="action-btn btn-approve" onclick="updateMessage(${m.id}, 'read')">علامت خوانده‌شده</button>`;
                     
                     // دکمه واتساپ
-                    const waNumber = m.phone ? m.phone.replace(/^0/, '98') : '';
+                    const rawPhone = String(m.phone || '').replace(/\D/g, '');
+                    const waNumber = rawPhone ? (rawPhone.startsWith('0') ? '98' + rawPhone.slice(1) : rawPhone) : '';
                     const waBtn = waNumber 
-                        ? `<a href="https://wa.me/${waNumber}?text=سلام ${m.name} عزیز، در پاسخ به پیام شما در سایت R Studio..." target="_blank" class="action-btn btn-whatsapp">واتساپ</a>`
+                        ? `<a href="https://wa.me/${waNumber}?text=${encodeURIComponent('سلام ' + String(m.name || '') + ' عزیز')}، در پاسخ به پیام شما در سایت R Studio..." target="_blank" class="action-btn btn-whatsapp">واتساپ</a>`
                         : '';
                     
                     const emailDisplay = m.email ? m.email : '-';
                     
                     html += `<tr>
-                        <td>${m.name}</td>
-                        <td>${m.phone || '-'}</td>
-                        <td>${emailDisplay}</td>
-                        <td>${m.subject || '-'}</td>
-                        <td>${m.message}</td>
+                        <td>${escapeHTML(m.name)}</td>
+                        <td>${escapeHTML(m.phone || '-')}</td>
+                        <td>${escapeHTML(emailDisplay)}</td>
+                        <td>${escapeHTML(m.subject || '-')}</td>
+                        <td>${escapeHTML(m.message)}</td>
                         <td>${status}</td>
                         <td>${readBtn}${waBtn}<button class="action-btn btn-delete" onclick="updateMessage(${m.id}, 'delete')">حذف</button></td>
                     </tr>`;
@@ -288,9 +291,9 @@
                 let html = '<table class="reviews-table"><thead><tr><th>عنوان</th><th>توضیح</th><th>لینک</th><th>عملیات</th></tr></thead><tbody>';
                 data.portfolio.forEach(p => {
                     html += `<tr>
-                        <td>${p.title}</td>
-                        <td>${p.description}</td>
-                        <td><a href="${p.live_url}" target="_blank" style="color: var(--gold);">مشاهده</a></td>
+                        <td>${escapeHTML(p.title)}</td>
+                        <td>${escapeHTML(p.description)}</td>
+                        <td><a href="${safeURL(p.live_url)}" target="_blank" style="color: var(--gold);">مشاهده</a></td>
                         <td><button class="action-btn btn-delete" onclick="deletePortfolio(${p.id})">حذف</button></td>
                     </tr>`;
                 });

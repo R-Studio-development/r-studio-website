@@ -19,11 +19,19 @@ export async function onRequestPost(context) {
             });
         }
         
+        const turnstileSecret = env.TURNSTILE_SECRET_KEY;
+        if (!turnstileSecret) {
+            return new Response(JSON.stringify({ error: 'تنظیمات امنیتی سرور کامل نیست' }), {
+                status: 500,
+                headers: { 'Content-Type': 'application/json' }
+            });
+        }
+
         const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                secret: '0x4AAAAAAFxuS-rPiidFdg2npX-RVvL8SR8',
+                secret: turnstileSecret,
                 response: token
             })
         });

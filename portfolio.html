@@ -12,7 +12,7 @@
     <meta property="og:description" content="مطالعه‌ای بر پروژه‌های موفق طراحی سایت.">
     <meta property="og:image" content="https://r-studio-design.ir/assets/img/logo-gold.png">
     <meta property="og:url" content="https://r-studio-design.ir/portfolio.html">
-    <meta name="description" content="مطالعه موردی پروژه‌های طراحی سایت توسط R Studio. از چالش تا نتیجه.">
+    <link rel="canonical" href="https://r-studio-design.ir/portfolio.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -20,7 +20,7 @@
 
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/img/logo-gold.png" alt="R Studio"></a>
+            <a href="index.html" class="logo"><span class="brand-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span></a>
             <ul class="nav-links">
                 <li><a href="index.html">خانه</a></li>
                 <li><a href="portfolio.html" class="active">نمونه‌کارها</a></li>
@@ -65,7 +65,7 @@
                     <a href="contact.html">تماس</a>
                 </div>
                 <div class="footer-brand">
-                    <img src="assets/img/logo-gold.png" alt="R Studio" class="footer-logo">
+                    <span class="brand-wordmark footer-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span>
                     <p>طراحی وب برای فردا.</p>
                 </div>
             </div>
@@ -80,12 +80,16 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
     
     <!-- Load Portfolio -->
     <script>
+        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('portfolioContainer');
+            const isEnglish = document.documentElement.lang === "en";
             if (!container) return;
 
             try {
@@ -96,48 +100,48 @@
                     container.innerHTML = '';
                     data.portfolio.forEach((project, index) => {
                         const isReverse = index % 2 !== 0;
-                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') : '';
+                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
                         
                         const block = document.createElement('div');
                         block.className = `case-study ${isReverse ? 'reverse' : ''}`;
                         
                         block.innerHTML = `
                             <div class="case-study-image">
-                                <img src="${project.image_url}" alt="${project.title}" class="portfolio-img">
+                                <img src="${safeURL(project.image_url)}" alt="${escapeHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             </div>
                             <div class="case-study-content">
-                                <h3>${project.title}</h3>
+                                <h3>${escapeHTML(project.title)}</h3>
                                 
                                 ${project.challenge ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-exclamation-circle"></i> چالش</h4>
-                                    <p>${project.challenge}</p>
+                                    <h4><i class="fas fa-exclamation-circle"></i> ${isEnglish ? "Challenge" : "چالش"}</h4>
+                                    <p>${escapeHTML(project.challenge)}</p>
                                 </div>` : ''}
 
                                 ${project.solution ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-lightbulb"></i> راه‌حل</h4>
-                                    <p>${project.solution}</p>
+                                    <h4><i class="fas fa-lightbulb"></i> ${isEnglish ? "Approach" : "راه‌حل"}</h4>
+                                    <p>${escapeHTML(project.solution)}</p>
                                 </div>` : ''}
 
                                 ${project.result ? `
                                 <div class="case-section">
-                                    <h4><i class="fas fa-chart-line"></i> نتیجه</h4>
-                                    <p>${project.result}</p>
+                                    <h4><i class="fas fa-chart-line"></i> ${isEnglish ? "Outcome" : "نتیجه"}</h4>
+                                    <p>${escapeHTML(project.result)}</p>
                                 </div>` : ''}
 
                                 <div class="case-tags">${tags}</div>
-                                <a href="${project.live_url}" target="_blank" class="btn">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn">${isEnglish ? "View live website" : "مشاهده سایت زنده"}</a>
                             </div>
                         `;
                         container.appendChild(block);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">هنوز پروژه‌ای ثبت نشده است.</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted);">No projects have been added yet.</p>' : '<p style="text-align: center; color: var(--text-muted);">هنوز پروژه‌ای ثبت نشده است.</p>';
                 }
             } catch (error) {
                 console.error("Error loading portfolio:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">خطا در بارگذاری نمونه‌کارها.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted);">Could not load projects.</p>' : '<p style="text-align: center; color: var(--text-muted);">خطا در بارگذاری نمونه‌کارها.</p>';
             }
         });
     </script>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ثبت نظر | R Studio</title>
+    <link rel="canonical" href="https://r-studio-design.ir/review.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -11,7 +12,7 @@
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo"><img src="assets/img/logo-gold.png" alt="R Studio"></a>
+            <a href="index.html" class="logo"><span class="brand-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span></a>
             <ul class="nav-links">
                 <li><a href="index.html">خانه</a></li>
                 <li><a href="portfolio.html">نمونه‌کارها</a></li>
@@ -45,7 +46,7 @@
 
     <footer>
         <div class="container">
-            <img src="assets/img/logo-gold.png" alt="R Studio" class="footer-logo">
+            <span class="brand-wordmark footer-wordmark" aria-label="R Studio"><b>R<span>.</span></b><small>STUDIO</small></span>
             <p>&copy; ۲۰۲۴ R Studio | تمامی حقوق محفوظ است.</p>
         </div>
     </footer>
@@ -58,7 +59,7 @@
             const msg = document.getElementById('formMessage');
             const originalText = btn.textContent;
             
-            btn.textContent = 'در حال ارسال...';
+            btn.textContent = document.documentElement.lang === 'en' ? 'Submitting...' : 'در حال ارسال...';
             btn.disabled = true;
             
             const formData = new FormData(form);
@@ -76,21 +77,22 @@
                 if (response.ok) {
                     msg.style.display = 'block';
                     msg.style.color = '#28a745';
-                    msg.textContent = '✓ نظر شما با موفقیت ثبت شد و پس از تأیید نمایش داده می‌شود.';
+                    msg.textContent = document.documentElement.lang === 'en' ? '✓ Your review was submitted and will appear after approval.' : '✓ نظر شما با موفقیت ثبت شد و پس از تأیید نمایش داده می‌شود.';
                     form.reset();
                     if (window.turnstile) window.turnstile.reset();
                 } else {
-                    throw new Error(result.error || 'خطا در ارسال');
+                    throw new Error(document.documentElement.lang === 'en' ? ({'اطلاعات ناقص است':'Please complete all required fields.','متن نظر خیلی کوتاه است':'Your review is too short.','تنظیمات امنیتی سرور کامل نیست':'The server security settings are incomplete.','تأیید ربات ناموفق بود':'Bot verification failed.','رمز عبور اشتباه است':'Incorrect password.'}[result.error] || 'Submission failed.') : (result.error || 'خطا در ارسال'));
                 }
             } catch (error) {
                 msg.style.display = 'block';
                 msg.style.color = '#dc3545';
-                msg.textContent = 'خطا: ' + error.message;
+                msg.textContent = (document.documentElement.lang === 'en' ? 'Error: ' : 'خطا: ') + error.message;
             } finally {
                 btn.textContent = originalText;
                 btn.disabled = false;
             }
         });
     </script>
+    <script src="assets/js/i18n.js"></script>
 </body>
 </html>
