@@ -154,7 +154,12 @@ document.addEventListener("DOMContentLoaded", () => {
         status.className = "editor-status";
         status.setAttribute("aria-live", "polite");
         status.textContent = isEnglish ? "Select an element to edit" : "یک جزء را برای ویرایش انتخاب کن";
-        dragReset?.parentElement?.append(status);
+        const editorActions = document.createElement("div");
+        editorActions.className = "playground-editor-actions";
+        if (dragToggle && dragReset) {
+            dragToggle.parentNode.insertBefore(editorActions, dragToggle);
+            editorActions.append(dragToggle, dragReset, status);
+        }
         function updateEditorStatus(message) { status.textContent = message; }
         const setDragMode = enabled => {
             dragMode = enabled;
@@ -162,9 +167,10 @@ document.addEventListener("DOMContentLoaded", () => {
             dragToggle?.classList.toggle("is-active", enabled);
             dragToggle?.setAttribute("aria-pressed", String(enabled));
             dragToggle?.setAttribute("aria-label", enabled ? (isEnglish ? "Exit design editor" : "خروج از ویرایشگر") : (isEnglish ? "Open design editor" : "باز کردن ویرایشگر طراحی"));
+            if (dragToggle) dragToggle.textContent = enabled ? (isEnglish ? "DONE EDITING" : "پایان ویرایش") : (isEnglish ? "MOVE ELEMENTS" : "جابجایی اجزا");
             if (!enabled) { clearSelection(); removeHandles(); }
             updateEditorStatus(enabled
-                ? (isEnglish ? "Editor on · drag, resize or use arrow keys" : "ویرایشگر فعال · بکش، تغییر اندازه بده یا از کلیدهای جهت‌دار استفاده کن")
+                ? (isEnglish ? "Drag · resize · arrow keys" : "بکش · تغییر اندازه · کلیدهای جهت‌دار")
                 : (isEnglish ? "Preview mode" : "حالت پیش‌نمایش"));
         };
         const snap = value => Math.round(value / 8) * 8;
@@ -189,12 +195,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const rect = node.getBoundingClientRect();
                 const stageRect = stage.getBoundingClientRect();
                 const offset = readOffset(node);
+                const baseScale = parseFloat(node.style.getPropertyValue("--editor-scale")) || 1;
                 activePointer = {
                     node, pointerId: event.pointerId, mode: isResize ? "resize" : "move",
                     startX: event.clientX, startY: event.clientY,
                     baseX: offset.x, baseY: offset.y,
-                    baseWidth: rect.width, baseHeight: rect.height,
-                    stageRect, moved: false
+                    baseWidth: rect.width / baseScale, baseHeight: rect.height / baseScale,
+                    baseScale, stageRect, moved: false
                 };
                 node.setPointerCapture(event.pointerId);
                 node.classList.add("is-dragging");
@@ -206,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const dx = event.clientX - d.startX, dy = event.clientY - d.startY;
                 if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
                 if (d.mode === "resize") {
-                    const scale = clamp(Math.max((d.baseWidth + dx) / d.baseWidth, (d.baseHeight + dy) / d.baseHeight), .72, 1.65);
+                    const scale = clamp(d.baseScale * Math.max((d.baseWidth + dx) / d.baseWidth, (d.baseHeight + dy) / d.baseHeight), .72, 1.65);
                     node.style.setProperty("--editor-scale", scale.toFixed(3));
                     updateEditorStatus((isEnglish ? "Scale " : "اندازه ") + Math.round(scale * 100) + "%");
                 } else {
