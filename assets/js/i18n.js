@@ -67,6 +67,8 @@
     ]
   };
 
+  const pageTitles = { "index.html":"R Studio | Digital experiences for what’s next", "about.html":"About | R Studio", "services.html":"Services | R Studio", "portfolio.html":"Selected work | R Studio", "contact.html":"Contact | R Studio", "review.html":"Share your feedback | R Studio", "404.html":"Page not found | R Studio" };
+
   function setValue(selector, value, mode) {
     const nodes = document.querySelectorAll(selector);
     const values = Array.isArray(value) ? value : [value];
@@ -83,6 +85,7 @@
     document.documentElement.lang = isEnglish ? "en" : "fa";
     document.documentElement.dir = isEnglish ? "ltr" : "rtl";
     document.body.classList.toggle("is-english", isEnglish);
+    if (isEnglish && pageTitles[page]) document.title = pageTitles[page];
     document.querySelectorAll(".nav-links a").forEach(link => {
       const key = link.getAttribute("href");
       if (nav[key]) link.textContent = isEnglish ? nav[key] : ({
