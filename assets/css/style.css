@@ -683,3 +683,15 @@ html[dir="ltr"] .contact-form input, html[dir="ltr"] .contact-form textarea { te
   html[dir="ltr"] .nav-links { right:auto;left:-110%; }
   html[dir="ltr"] .nav-links.active { left:0; }
 }
+
+.brand-wordmark {
+  display:inline-flex; align-items:baseline; gap:7px; direction:ltr;
+  color:#F3F6FF; white-space:nowrap; line-height:1;
+  font-family:'Space Grotesk',sans-serif;
+}
+.brand-wordmark b { font-size:2rem; font-weight:700; letter-spacing:-.12em; }
+.brand-wordmark b span { color:var(--cyan); }
+.brand-wordmark small { color:#91A2C5; font-size:.62rem; font-weight:700; letter-spacing:.2em; }
+.footer-wordmark b { font-size:2.4rem; }
+.footer-wordmark small { font-size:.68rem; }
+.logo { display:inline-flex; align-items:center; }
