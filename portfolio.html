@@ -137,11 +137,11 @@
                         container.appendChild(block);
                     });
                 } else {
-                    container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">هنوز پروژه‌ای ثبت نشده است.</p>';
+                    container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted);">No projects have been added yet.</p>' : '<p style="text-align: center; color: var(--text-muted);">هنوز پروژه‌ای ثبت نشده است.</p>';
                 }
             } catch (error) {
                 console.error("Error loading portfolio:", error);
-                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">خطا در بارگذاری نمونه‌کارها.</p>';
+                container.innerHTML = isEnglish ? '<p style="text-align: center; color: var(--text-muted);">Could not load projects.</p>' : '<p style="text-align: center; color: var(--text-muted);">خطا در بارگذاری نمونه‌کارها.</p>';
             }
         });
     </script>
