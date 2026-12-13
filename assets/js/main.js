@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         dragTargets().forEach(node => {
             node.setAttribute("tabindex", "0");
             node.addEventListener("pointerdown", event => {
-                if (!dragMode || event.button !== 0 || event.target.closest("button")) return;
+                if (!dragMode || event.button !== 0 || event.target.closest("button:not(.shop-product)")) return;
                 const isResize = event.target.closest(".editor-resize-handle");
                 selectNode(node);
                 addResizeHandle(node);
@@ -232,7 +232,9 @@ document.addEventListener("DOMContentLoaded", () => {
             node.addEventListener("pointercancel", finish);
             node.addEventListener("click", event => {
                 if (!dragMode) return;
-                if (suppressProductClick) { event.preventDefault(); event.stopPropagation(); suppressProductClick = false; return; }
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (suppressProductClick) { suppressProductClick = false; return; }
                 selectNode(node);
                 addResizeHandle(node);
                 updateEditorStatus(isEnglish ? "Selected · drag to move, corner to resize" : "انتخاب شد · برای جابه‌جایی بکش، گوشه را برای تغییر اندازه بگیر");
