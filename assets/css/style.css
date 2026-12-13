@@ -650,3 +650,13 @@ section { padding: clamp(76px, 9vw, 124px) 0; }
   @keyframes orbit-drift { to { transform: rotate(336deg); } }
   @keyframes core-pulse { 50% { box-shadow:0 0 78px rgba(69,226,242,.22),inset 0 0 42px rgba(108,140,255,.2); } }
 }
+
+.navbar.is-scrolled { padding: 10px 0; background: rgba(7,11,24,.94); box-shadow: 0 12px 40px rgba(0,0,0,.24); }
+.will-reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+.will-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.admin-container, .admin-section, .login-box { background: linear-gradient(145deg, rgba(19,31,58,.96), rgba(8,14,29,.96)); border: 1px solid var(--border-color); border-radius: 18px; }
+.reviews-table { width:100%; border-collapse:collapse; color:var(--text-main); }
+.reviews-table th { color:var(--cyan); background:rgba(108,140,255,.09); }
+.reviews-table th,.reviews-table td { border-bottom:1px solid var(--border-color); padding:12px; text-align:right; }
+.status-approved { color:#62E5B4; }.status-pending { color:#F4C56B; }
+@media(prefers-reduced-motion:reduce) { .will-reveal {opacity:1;transform:none;} }
