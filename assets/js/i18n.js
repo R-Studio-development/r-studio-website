@@ -76,6 +76,9 @@
     [".footer-bottom p", "© 2026 R Studio | Custom design, no ready-made templates."],
     [".footer-bottom a", "Leave a review"],
     [".site-footer .footer-nav a", ["Home", "Work", "Services", "About", "Contact"]],
+    ["#homePortfolioContainer > p", "Loading selected work..."],
+    ["#testimonials-container > p", "Loading client feedback..."],
+    ["#portfolioContainer > p", "Loading projects..."],
 
     [".shop-nav-links span", ["NEW IN", "OBJECTS", "STORIES"]],
     [".shop-overline", "THE EVERYDAY EDIT / 2026"],
