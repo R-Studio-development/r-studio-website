@@ -295,6 +295,7 @@
     nodes.forEach((node, index) => {
       if (values[index] === undefined) return;
       if (mode === "placeholder") node.setAttribute("placeholder", values[index]);
+      else if (mode === "alt") node.setAttribute("alt", values[index]);
       else if (mode === true) node.innerHTML = values[index];
       else node.textContent = values[index];
     });
