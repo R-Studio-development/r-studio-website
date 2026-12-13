@@ -1233,3 +1233,10 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Keep sticky panels attached to the viewport; unlike hidden, clip does not
+   create a scrolling ancestor that can interfere with position: sticky. */
+@supports (overflow-x: clip) {
+  body { overflow-x: clip; }
+}
