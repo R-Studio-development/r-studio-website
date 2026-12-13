@@ -82,7 +82,7 @@
 
     <script>
         let adminPassword = '';
-        const escapeHTML = value => String(value ?? '').replace(/[&<>\"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[char]));
+        const escapeHTML = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
         const safeURL = value => { try { const url = new URL(String(value ?? ''), window.location.origin); return ['http:','https:'].includes(url.protocol) ? url.href : '#'; } catch { return '#'; } };
 
         function login() {
