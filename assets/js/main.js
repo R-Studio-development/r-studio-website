@@ -118,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
         const themeButtons = playground.querySelectorAll(".theme-swatch");
         const remix = document.getElementById("playground-remix");
+        const isEnglish = document.documentElement.lang === "en";
         // Mini design editor: select, drag, resize, snap and nudge storefront elements.
         const dragToggle = document.getElementById("playground-drag-toggle");
         const dragReset = document.getElementById("playground-drag-reset");
@@ -249,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 updateEditorStatus("X " + snap(x) + " · Y " + snap(y));
             });
         });
-        const isEnglish = document.documentElement.lang === "en";
+
         playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
         const products = [
             {name:"Arc Lounge Chair",category:"living",label:"Living / 01",price:420,description:"A sculptural silhouette made for slow afternoons and long conversations.",finish:["Sand","Ink","Moss"]},
