@@ -145,6 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         const applyTheme = theme => {
             stage.dataset.theme = theme;
+            playground.dataset.theme = theme;
             themeButtons.forEach(button => {
                 const active = button.dataset.theme === theme;
                 button.classList.toggle("is-active", active);
