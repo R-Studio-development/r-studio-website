@@ -1,0 +1,131 @@
+(() => {
+  const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const nav = {
+    "index.html": "Home", "portfolio.html": "Work", "services.html": "Services",
+    "about.html": "About", "contact.html": "Contact"
+  };
+  const pageCopy = {
+    "index.html": [
+      [".hero-text h1", "Web design for <span class='highlight'>what's next</span>", true],
+      [".hero-text > p", "Fast, distinctive websites engineered to move your business forward."],
+      [".hero-text .btn", "Start a project"],
+      [".section-title", ["What I do", "Selected work", "Client feedback"]],
+      [".section-subtitle", ["Strategy, design and development — built around your brand.", "A closer look at selected digital projects.", "Trust is the best measure of good work."]],
+      [".grid-3 .card h3", ["E-commerce websites", "Brand & showcase websites", "Website redesign"]],
+      [".grid-3 .card p", ["Conversion-focused online stores with thoughtful UX, secure integrations and room to grow.", "Distinctive digital homes that communicate your brand with clarity and confidence.", "A sharper visual system, better performance and a smoother customer journey."]],
+      [".footer-cta h3", "Your next idea deserves a remarkable digital home."],
+      [".footer-cta p", "Let's talk about what we can build together."],
+      [".footer-cta .btn", "Let's talk"]
+    ],
+    "services.html": [
+      [".section-title", "Services"],
+      [".section-subtitle", "A tailored digital experience for every business."],
+      [".grid-3 .card h3", ["E-commerce websites", "Brand & showcase websites", "Website redesign"]],
+      [".grid-3 .card p", ["End-to-end online stores: interface design, development, payment integration and analytics.", "Modern brand websites designed to present your products and services with clarity.", "Transform an outdated website into a faster, clearer and more effective experience."]],
+      [".container > div[style*='margin-top'] h3", "Why R Studio?"],
+      [".container > div[style*='margin-top'] p", "No off-the-shelf templates. Every website is designed and built around your goals, your audience and your brand."]
+    ],
+    "about.html": [
+      [".about-text h2", "I'm <span style='color:var(--cyan)'>Armin Rahmani</span>", true],
+      [".about-text p", ["Founder of R Studio. I create digital experiences that balance visual character with real-world performance. A website should be more than code — it should be your brand's strongest storefront.", "I build fast, responsive websites with a focus on custom design, search visibility and a clear user journey."]],
+      [".about-features li", ["Custom design and development — no generic templates", "E-commerce and multilingual website experience", "A strong focus on performance, SEO and user experience"]],
+      [".process-wrapper h3", "How I work"],
+      [".process-wrapper > p", "A clear process, from the first conversation to launch."],
+      [".process-step h4", ["Discovery & strategy", "Design & approval", "Development & testing", "Launch & support"]],
+      [".process-step p", ["We clarify your goals, audience and requirements before choosing the right direction.", "I shape the visual direction and refine it with your feedback before development.", "The website is built and checked across devices, browsers and key user journeys.", "After launch, I stay available to help your website keep moving forward."]]
+    ],
+    "portfolio.html": [
+      [".section-title", "Selected work"],
+      [".section-subtitle", "A closer look at the thinking behind each project."]
+    ],
+    "contact.html": [
+      [".section-title", "Let's talk"],
+      [".section-subtitle", "Tell me about the idea you have in mind."],
+      [".contact-form input[name='name']", "Full name", "placeholder"],
+      [".contact-form input[name='phone']", "Phone number", "placeholder"],
+      [".contact-form input[name='email']", "Email address (optional)", "placeholder"],
+      [".contact-form input[name='subject']", "What can I help you with?", "placeholder"],
+      [".contact-form textarea", "A little about your project...", "placeholder"],
+      [".contact-form button[type='submit']", "Send message"],
+      [".contact-info-box h3", "Get in touch"],
+      [".contact-info-box .contact-item span", ["WhatsApp: +98 913 137 3793", "Email: rahmani.armin@gmail.com", "Based in Iran"]],
+      [".contact-info-box p", "For a faster response, send a message on WhatsApp. I'll get back to you as soon as possible."],
+      [".contact-info-box .btn", "Message on WhatsApp"]
+    ],
+    "review.html": [
+      [".section-title", "Share your feedback"],
+      [".section-subtitle", "Your review will appear after it has been approved."],
+      ["#reviewForm input[name='name']", "Full name", "placeholder"],
+      ["#reviewForm input[name='business']", "Business or website name", "placeholder"],
+      ["#reviewForm textarea", "Write your review...", "placeholder"],
+      ["#reviewForm button", "Submit review"]
+    ],
+    "404.html": [
+      [".error-title", "The page you're looking for can't be found"],
+      [".error-message", "The address may be incorrect, or the page may have moved. You can use one of the links below to get back on track."],
+      [".error-actions a", ["Back to home", "Explore selected work", "Contact me"]]
+    ]
+  };
+
+  function setValue(selector, value, mode) {
+    const nodes = document.querySelectorAll(selector);
+    const values = Array.isArray(value) ? value : [value];
+    nodes.forEach((node, index) => {
+      if (values[index] === undefined) return;
+      if (mode === "placeholder") node.setAttribute("placeholder", values[index]);
+      else if (mode === true) node.innerHTML = values[index];
+      else node.textContent = values[index];
+    });
+  }
+
+  function applyLanguage(language) {
+    const isEnglish = language === "en";
+    document.documentElement.lang = isEnglish ? "en" : "fa";
+    document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+    document.body.classList.toggle("is-english", isEnglish);
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      const key = link.getAttribute("href");
+      if (nav[key]) link.textContent = isEnglish ? nav[key] : ({
+        "index.html":"خانه","portfolio.html":"نمونه‌کارها","services.html":"خدمات","about.html":"درباره من","contact.html":"تماس"
+      }[key]);
+    });
+    document.querySelectorAll(".footer-nav a").forEach(link => {
+      const key = link.getAttribute("href");
+      if (nav[key]) link.textContent = isEnglish ? nav[key] : ({
+        "index.html":"خانه","portfolio.html":"نمونه‌کارها","services.html":"خدمات","about.html":"درباره من","contact.html":"تماس"
+      }[key]);
+    });
+    if (isEnglish) (pageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+    else location.reload();
+    const toggle = document.querySelector(".language-toggle");
+    if (toggle) {
+      toggle.textContent = isEnglish ? "FA" : "EN";
+      toggle.setAttribute("aria-label", isEnglish ? "Switch to Persian" : "Switch to English");
+    }
+  }
+
+  function init() {
+    const navContainer = document.querySelector(".navbar .container");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "language-toggle";
+    toggle.textContent = "EN";
+    toggle.setAttribute("aria-label", "Switch to English");
+    toggle.addEventListener("click", () => {
+      const next = document.documentElement.lang === "en" ? "fa" : "en";
+      if (next === "fa") localStorage.removeItem("r-studio-language");
+      else localStorage.setItem("r-studio-language", "en");
+      if (next === "fa") location.reload();
+      else applyLanguage("en");
+    });
+    if (navContainer) navContainer.appendChild(toggle);
+    else {
+      toggle.classList.add("language-toggle-floating");
+      document.body.appendChild(toggle);
+    }
+    if (localStorage.getItem("r-studio-language") === "en") applyLanguage("en");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
