@@ -1040,6 +1040,7 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 .hero-playground .playground-stage .is-dragged{filter:drop-shadow(0 8px 18px rgba(0,0,0,.24));}
 @media(max-width:700px){
  .playground-chrome{gap:7px;letter-spacing:.06em;}
+ .playground-chrome>span:not(.live-indicator){display:none;}
  .playground-editor-actions{gap:5px;}
  .drag-mode-toggle,.drag-reset{font-size:.42rem;padding:5px 6px;}
  .playground-editor-actions .editor-status{display:none;}
