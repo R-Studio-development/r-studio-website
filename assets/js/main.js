@@ -167,7 +167,11 @@ document.addEventListener("DOMContentLoaded", () => {
             dragToggle?.classList.toggle("is-active", enabled);
             dragToggle?.setAttribute("aria-pressed", String(enabled));
             dragToggle?.setAttribute("aria-label", enabled ? (isEnglish ? "Exit design editor" : "خروج از ویرایشگر") : (isEnglish ? "Open design editor" : "باز کردن ویرایشگر طراحی"));
-            if (dragToggle) dragToggle.textContent = enabled ? (isEnglish ? "DONE EDITING" : "پایان ویرایش") : (isEnglish ? "MOVE ELEMENTS" : "جابجایی اجزا");
+            if (dragToggle) {
+                dragToggle.dataset.fa = enabled ? "پایان ویرایش" : "جابجایی اجزا";
+                dragToggle.dataset.en = enabled ? "DONE EDITING" : "MOVE ELEMENTS";
+                dragToggle.textContent = isEnglish ? dragToggle.dataset.en : dragToggle.dataset.fa;
+            }
             if (!enabled) { clearSelection(); removeHandles(); }
             updateEditorStatus(enabled
                 ? (isEnglish ? "Drag · resize · arrow keys" : "بکش · تغییر اندازه · کلیدهای جهت‌دار")
