@@ -189,9 +189,9 @@
     <script src="assets/js/main.js"></script>
     <!-- Load Testimonials -->
     <script>
-        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
-        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const escapeReviewHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safePortfolioURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
+        const escapePortfolioHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
         const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('testimonials-container');
@@ -211,7 +211,7 @@
                         // اینجا از review.business استفاده شده است
                         card.innerHTML = `
                             <i class="fas fa-quote-right quote-icon"></i>
-                            <p class="testimonial-text">${escapeHTML(review.review)}</p>
+                            <p class="testimonial-text">${escapeReviewHTML(review.review)}</p>
                             <div class="testimonial-author">
                                 <div class="author-info">
                                     <h4>${escapeHTML(review.name)}</h4>
@@ -250,7 +250,7 @@
                         const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
                         
                         card.innerHTML = `
-                            <img src="${safeURL(project.image_url)}" alt="${escapeHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
+                            <img src="${safePortfolioURL(project.image_url)}" alt="${escapePortfolioHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             <div class="portfolio-info">
                                 <h3>${escapeHTML(project.title)}</h3>
                                 <p>${escapeHTML(project.description)}</p>
