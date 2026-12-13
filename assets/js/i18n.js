@@ -189,6 +189,104 @@
     [".shop-demo-foot span:last-child", "۰۱ — ۰۴ · فرم استودیو"],
     ["#preview-selection", "یک محصول را انتخاب کن"]
   ];
+  // Complete visible copy for the public pages. Keep this separate from
+  // the smaller legacy dictionaries above so every static section is covered.
+  const completePageCopy = {
+    "index.html": [
+      [".stack-services .section-title", "Services"],
+      [".stack-services .section-subtitle", "Custom design and development. No off-the-shelf templates."],
+      [".stack-services .grid-3 .card h3", ["E-commerce website design", "Brand & showcase websites", "Website redesign"]],
+      [".stack-services .grid-3 .card p", [
+        "Fast, secure online stores built to turn visitors into customers, with payment and sales-tool integrations.",
+        "Distinctive websites that present your brand, products and services with a clear visual identity.",
+        "A fresh digital experience for an outdated website, with better performance and usability."
+      ]],
+      [".stack-portfolio .section-title", "Selected work"],
+      [".stack-portfolio .section-subtitle", "Quality matters more than quantity."],
+      ["#homePortfolioContainer > p", "Loading selected work..."],
+      [".stack-portfolio .container > div a.btn", "Explore all projects"],
+      [".stack-testimonials .section-title", "Client feedback"],
+      [".stack-testimonials .section-subtitle", "Your trust is our greatest asset."],
+      ["#testimonials-container > p", "Loading client feedback..."],
+      [".stack-testimonials .container > div a.btn", "Leave a review"]
+    ],
+    "services.html": [
+      [".section-title", "Services"],
+      [".section-subtitle", "A custom digital experience for every project."],
+      [".grid-3 .card h3", ["E-commerce website design", "Brand & showcase websites", "Website redesign"]],
+      [".grid-3 .card p", [
+        "A complete online store, from interface design and development to payment, shipping and analytics integrations.",
+        "Modern websites that introduce your brand, products and services with a distinctive identity and thoughtful motion.",
+        "Transform an outdated or slow website with a clearer design, stronger performance and a better user experience."
+      ]],
+      ["section .container > div[style*='margin-top'] h3", "Why R Studio?"],
+      ["section .container > div[style*='margin-top'] p", "I don't use ready-made templates. Every website is designed and built around your goals and brand identity — for a faster, safer and more distinctive result."]
+    ],
+    "about.html": [
+      [".about-img", "Portrait of Armin Rahmani", "alt"],
+      [".about-text h2", "I'm <span style='color:var(--gold)'>Armin Rahmani</span>", true],
+      [".about-text p", [
+        "Founder of R Studio. I love creating digital experiences that are both beautiful and useful. A website is more than code — it's your brand's storefront.",
+        "I build fast, responsive websites with modern technology, a focus on search visibility and a clear user journey. Every project gets a distinctive, custom design."
+      ]],
+      [".about-features li", [
+        "<i class='fas fa-check-circle'></i> Custom design and development — no ready-made templates",
+        "<i class='fas fa-check-circle'></i> Expertise in WooCommerce stores and multilingual websites",
+        "<i class='fas fa-check-circle'></i> A strong focus on speed, SEO and user experience"
+      ], true],
+      [".about-text .btn", "Let's talk about your project"],
+      [".process-wrapper h3", "My <span style='color:var(--gold)'>process</span>", true],
+      [".process-wrapper > p", "From the first idea to launch, I'm with you every step of the way."],
+      [".process-step h4", ["Discovery & strategy", "Design & approval", "Development & testing", "Launch & support"]],
+      [".process-step p", [
+        "We discuss your needs, goals and ideas to find the right solution.",
+        "I prepare the initial design and refine it with your feedback before development.",
+        "I build the website with modern technology and test it across devices.",
+        "I deliver your website and remain available to help after launch."
+      ]]
+    ],
+    "portfolio.html": [
+      [".section-title", "Selected <span>work</span>", true],
+      [".section-subtitle", "A closer look at successful projects — from challenge to outcome."],
+      ["#portfolioContainer > p", "Loading projects..."]
+    ],
+    "contact.html": [
+      [".section-title", "Get in <span>touch</span>", true],
+      [".section-subtitle", "I'm ready to hear about your ideas."],
+      [".contact-form input[name='name']", "Full name", "placeholder"],
+      [".contact-form input[name='phone']", "Phone number (e.g. +98 912 345 6789)", "placeholder"],
+      [".contact-form input[name='email']", "Email address (optional)", "placeholder"],
+      [".contact-form input[name='subject']", "Subject (e.g. website design)", "placeholder"],
+      [".contact-form textarea", "Your message...", "placeholder"],
+      [".contact-form button[type='submit']", "Send message"],
+      [".contact-info-box h3", "Contact details"],
+      [".contact-info-box .contact-item span", ["WhatsApp: +98 913 137 3793", "Email: rahmani.armin@gmail.com", "Iran"]],
+      [".contact-info-box p", "For a faster response, send me a message on WhatsApp. I'll get back to you as soon as possible."],
+      [".contact-info-box .btn", "<i class='fab fa-whatsapp'></i> Message on WhatsApp", true]
+    ],
+    "review.html": [
+      [".section-title", "Share your <span>feedback</span>", true],
+      [".section-subtitle", "Your review will appear on the homepage after it has been approved."],
+      ["#reviewForm input[name='name']", "Full name", "placeholder"],
+      ["#reviewForm input[name='business']", "Business or website name", "placeholder"],
+      ["#reviewForm textarea", "Write your review...", "placeholder"],
+      ["#reviewForm button", "Submit review"]
+    ],
+    "404.html": [
+      [".error-title", "The page you're looking for can't be found"],
+      [".error-message", "The address may be incorrect, or the page may have moved. You can use one of the links below to get back on track."],
+      [".error-actions a", ["Back to home", "Explore selected work", "Contact me"]]
+    ]
+  };
+  const pageMeta = {
+    "index.html": "Custom websites and digital experiences, designed and developed by R Studio.",
+    "services.html": "Explore R Studio services: e-commerce websites, brand websites and custom redesigns.",
+    "about.html": "Meet Armin Rahmani, founder of R Studio and custom web designer and developer.",
+    "portfolio.html": "Explore selected R Studio web design and development projects.",
+    "contact.html": "Get in touch with R Studio to discuss your website or digital project.",
+    "review.html": "Share your feedback about working with R Studio.",
+    "404.html": "The page you requested could not be found."
+  };
   const pageTitles = { "index.html":"R Studio | Digital experiences for what’s next", "about.html":"About | R Studio", "services.html":"Services | R Studio", "portfolio.html":"Selected work | R Studio", "contact.html":"Contact | R Studio", "review.html":"Share your feedback | R Studio", "404.html":"Page not found | R Studio" };
 
   function setValue(selector, value, mode) {
@@ -237,6 +335,11 @@
     if (isEnglish) {
       globalCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode));
       (extraPageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+      (completePageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+      const description = document.querySelector("meta[name=description]");
+      if (description && pageMeta[page]) description.setAttribute("content", pageMeta[page]);
+      const ogDescription = document.querySelector("meta[property=\"og:description\"]");
+      if (ogDescription && pageMeta[page]) ogDescription.setAttribute("content", pageMeta[page]);
     }
     document.querySelectorAll(".nav-links a").forEach(link => {
       const key = link.getAttribute("href");
