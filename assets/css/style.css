@@ -1,5 +1,5 @@
 /* ===== R STUDIO - MAIN STYLES ===== */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 /* ===== ROOT VARIABLES ===== */
 :root {
@@ -343,8 +343,6 @@ section { padding: 100px 0; }
    R STUDIO / DIGITAL FUTURISTIC SYSTEM
    Experimental direction — shared across public pages
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
   --bg-color: #070B18;
