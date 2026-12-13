@@ -111,6 +111,77 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Interactive hero playground: real state changes, not a decorative animation.
+    const playground = document.getElementById("hero-playground");
+    if (playground) {
+        const stage = playground.querySelector(".playground-stage");
+        const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
+        const themeButtons = playground.querySelectorAll(".theme-swatch");
+        const cards = playground.querySelectorAll(".preview-card");
+        const selection = document.getElementById("preview-selection");
+        const remix = document.getElementById("playground-remix");
+        const isEnglish = document.documentElement.lang === "en";
+        const copy = {
+            store: { fa: ["ایده‌هایت را<br>قابل لمس کن.", "فراتر از معمول", "شروع کن"], en: ["Make your<br>ideas tangible.", "BEYOND ORDINARY", "GET STARTED"] },
+            portfolio: { fa: ["کارهایت<br>حرف می‌زنند.", "داستان هر پروژه", "دیدن پروژه‌ها"], en: ["Let your work<br>speak louder.", "THE WORK / THE STORY", "EXPLORE WORK"] },
+            studio: { fa: ["متفاوت فکر کن.<br>متفاوت بساز.", "آینده را طراحی کن", "بیشتر بدان"], en: ["Think different.<br>Build different.", "DESIGN THE FUTURE", "DISCOVER MORE"] }
+        };
+        let currentLayout = "store";
+        let remixCount = 0;
+        const applyLayout = layout => {
+            currentLayout = layout;
+            stage.dataset.layout = layout;
+            const content = copy[layout][isEnglish ? "en" : "fa"];
+            playground.querySelector(".preview-headline").innerHTML = content[0];
+            playground.querySelector(".preview-kicker").textContent = content[1];
+            playground.querySelector(".preview-cta").innerHTML = content[2] + " <b>↗</b>";
+            layoutButtons.forEach(button => {
+                const active = button.dataset.layout === layout;
+                button.classList.toggle("is-active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+            if (selection) selection.textContent = isEnglish ? "EXPERIENCE: " + layout.toUpperCase() : "تجربه: " + ({store:"فروشگاه",portfolio:"نمونه‌کار",studio:"استودیو"}[layout]);
+        };
+        const applyTheme = theme => {
+            stage.dataset.theme = theme;
+            themeButtons.forEach(button => {
+                const active = button.dataset.theme === theme;
+                button.classList.toggle("is-active", active);
+                button.setAttribute("aria-pressed", String(active));
+            });
+        };
+        layoutButtons.forEach(button => button.addEventListener("click", () => applyLayout(button.dataset.layout)));
+        themeButtons.forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.theme)));
+        cards.forEach((card, index) => {
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("role", "button");
+            card.setAttribute("aria-label", (isEnglish ? "Select design element " : "انتخاب جزء طراحی ") + (index + 1));
+            const selectCard = () => {
+                cards.forEach(item => item.classList.toggle("is-selected", item === card));
+                if (selection) selection.textContent = isEnglish ? "ELEMENT 0" + (index + 1) + " / SELECTED" : "جزء " + (index + 1) + " انتخاب شد";
+            };
+            card.addEventListener("click", selectCard);
+            card.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCard(); }
+            });
+        });
+        if (remix) remix.addEventListener("click", () => {
+            remixCount++;
+            const layouts = ["store", "portfolio", "studio"];
+            const themes = ["cyan", "violet", "lime"];
+            applyLayout(layouts[(layouts.indexOf(currentLayout) + 1 + (remixCount % 2)) % layouts.length]);
+            applyTheme(themes[remixCount % themes.length]);
+            const cardOrder = Array.from(playground.querySelectorAll(".preview-card"));
+            cardOrder.forEach(card => card.classList.remove("is-selected"));
+            if (selection) selection.textContent = isEnglish ? "NEW COMBINATION / " + String(remixCount).padStart(2, "0") : "ترکیب تازه / " + String(remixCount).padStart(2, "0");
+            playground.classList.remove("is-remixing");
+            void playground.offsetWidth;
+            playground.classList.add("is-remixing");
+        });
+        applyLayout("store");
+        applyTheme("cyan");
+    }
+
     // Lightweight reveal, with a no-observer fallback
     const revealElements = document.querySelectorAll(".card, .portfolio-item, .section-title, .process-step");
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
