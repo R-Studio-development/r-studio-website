@@ -66,6 +66,102 @@
     ]
   };
 
+  const globalCopy = [
+    [".footer-cta h3", "Your next idea deserves a remarkable digital home."],
+    [".footer-cta p", "Let's talk about what we can build together."],
+    [".footer-cta .btn", "Start a project"],
+    [".footer-contact-minimal a", ["WhatsApp", "Email"]],
+    [".footer-brand p", "Web design for tomorrow."],
+    [".footer-bottom p", "© 2026 R Studio | Custom design, no ready-made templates."],
+    [".footer-bottom a", "Leave a review"],
+    [".site-footer .footer-nav a", ["Home", "Work", "Services", "About", "Contact"]],
+    [".whatsapp-float", "Chat on WhatsApp"],
+    [".shop-nav-links span", ["NEW IN", "OBJECTS", "STORIES"]],
+    [".shop-overline", "THE EVERYDAY EDIT / 2026"],
+    [".shop-title", "Objects with<br><em>personality.</em>", true],
+    ["#shop-cart-trigger", "BAG"],
+    [".shop-view-switch button", ["DESKTOP", "MOBILE"]],
+    [".shop-categories button", ["ALL OBJECTS", "LIVING", "TECH", "WEAR"]],
+    [".product-quick", "QUICK VIEW ↗"],
+    [".shop-back", "← BACK TO OBJECTS"],
+    [".detail-options > span", "FINISH"],
+    [".shop-add-button", "ADD TO BAG ↗"],
+    [".cart-panel-head b", "YOUR BAG"],
+    [".cart-panel-foot > span", "SUBTOTAL"],
+    ["#shop-continue-shopping", "CONTINUE EXPLORING"],
+    [".shop-demo-foot span:first-child", "DESIGNED TO FEEL DIFFERENT."],
+    [".shop-demo-foot span:last-child", "01 — 04 · FORM STUDIO"],
+    ["#preview-selection", "SELECT AN OBJECT"],
+    [".control-group[aria-label] .control-label", ["EXPERIENCE", "COLOR SYSTEM"]]
+  ];
+  const extraPageCopy = {
+    "services.html": [
+      [".section-title", "Services"],
+      [".section-subtitle", "Every project deserves a digital experience of its own."],
+      [".grid-3 .card h3", ["E-commerce website design", "Brand & showcase websites", "Website redesign"]],
+      [".grid-3 .card p", [
+        "End-to-end online stores, from interface design and development to payment, shipping and analytics integrations.",
+        "Modern websites that present your brand, products and services with clarity, confidence and a distinctive visual identity.",
+        "A complete refresh for outdated or slow websites, improving usability, performance and conversion."
+      ]],
+      [".container > div[style*='margin-top'] h3", "Why R Studio?"],
+      [".container > div[style*='margin-top'] p", "No ready-made templates. Every website is designed and developed around your goals and brand identity."]
+    ],
+    "about.html": [
+      [".about-text h2", "I'm <span style='color:var(--cyan)'>Armin Rahmani</span>", true],
+      [".about-text p", [
+        "Founder of R Studio. I love creating digital experiences that are both beautiful and useful. A website is more than code — it's your brand's storefront.",
+        "I build fast, responsive websites with modern technology, a focus on search visibility and a clear user journey. Every project gets a distinctive, custom design."
+      ]],
+      [".about-features li", [
+        "Custom design and development — no generic templates",
+        "E-commerce and multilingual website expertise",
+        "A strong focus on speed, SEO and user experience"
+      ]],
+      [".about-text .btn", "Let's talk about your project"],
+      [".process-wrapper h3", "My <span style='color:var(--cyan)'>process</span>", true],
+      [".process-wrapper > p", "From the first idea to launch, I'm with you at every step."],
+      [".process-step h4", ["Discovery & strategy", "Design & approval", "Development & testing", "Launch & support"]],
+      [".process-step p", [
+        "We discuss your goals, audience and ideas to find the right direction.",
+        "I prepare the initial design and refine it with your feedback before development.",
+        "I build the website with modern technology and test it across devices.",
+        "I launch your website and remain available to help after delivery."
+      ]]
+    ],
+    "portfolio.html": [
+      [".section-title", "Selected <span>work</span>", true],
+      [".section-subtitle", "A closer look at successful projects — from challenge to outcome."],
+      ["#portfolioContainer > p", "Loading projects..."]
+    ],
+    "contact.html": [
+      [".section-title", "Get in <span>touch</span>", true],
+      [".section-subtitle", "I'd love to hear about your ideas."],
+      [".contact-form input[name='name']", "Full name", "placeholder"],
+      [".contact-form input[name='phone']", "Phone number (e.g. +98 912 345 6789)", "placeholder"],
+      [".contact-form input[name='email']", "Email address (optional)", "placeholder"],
+      [".contact-form input[name='subject']", "Subject (e.g. website design)", "placeholder"],
+      [".contact-form textarea", "Your message...", "placeholder"],
+      [".contact-form button[type='submit']", "Send message"],
+      [".contact-info-box h3", "Contact details"],
+      [".contact-info-box .contact-item span", ["WhatsApp: +98 913 137 3793", "Email: rahmani.armin@gmail.com", "Iran"]],
+      [".contact-info-box p", "For a faster response, send me a message on WhatsApp. I'll get back to you as soon as I can."],
+      [".contact-info-box .btn", "Message on WhatsApp"]
+    ],
+    "review.html": [
+      [".section-title", "Share your <span>feedback</span>", true],
+      [".section-subtitle", "Your review will appear on the homepage after approval."],
+      ["#reviewForm input[name='name']", "Full name", "placeholder"],
+      ["#reviewForm input[name='business']", "Business or website name", "placeholder"],
+      ["#reviewForm textarea", "Write your review...", "placeholder"],
+      ["#reviewForm button", "Submit review"]
+    ],
+    "404.html": [
+      [".error-title", "The page you're looking for can't be found"],
+      [".error-message", "The address may be incorrect, or the page may have moved. You can use one of the links below to get back on track."],
+      [".error-actions a", ["Back to home", "Explore selected work", "Contact me"]]
+    ]
+  };
   const pageTitles = { "index.html":"R Studio | Digital experiences for what’s next", "about.html":"About | R Studio", "services.html":"Services | R Studio", "portfolio.html":"Selected work | R Studio", "contact.html":"Contact | R Studio", "review.html":"Share your feedback | R Studio", "404.html":"Page not found | R Studio" };
 
   function setValue(selector, value, mode) {
@@ -87,7 +183,16 @@
     document.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
     const menuButton = document.querySelector(".hamburger");
     if (menuButton) menuButton.setAttribute("aria-label", isEnglish ? "Open menu" : "باز کردن منو");
-    if (isEnglish && pageTitles[page]) document.title = pageTitles[page];
+    if (pageTitles[page]) document.title = isEnglish ? pageTitles[page] : ({
+      "index.html":"R Studio | طراحی تجربه‌های دیجیتال",
+      "about.html":"درباره من | R Studio","services.html":"خدمات | R Studio",
+      "portfolio.html":"نمونه‌کارها | R Studio","contact.html":"تماس | R Studio",
+      "review.html":"ثبت نظر | R Studio","404.html":"صفحه پیدا نشد | R Studio"
+    }[page] || document.title);
+    if (isEnglish) {
+      globalCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode));
+      (extraPageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+    }
     document.querySelectorAll(".nav-links a").forEach(link => {
       const key = link.getAttribute("href");
       if (nav[key]) link.textContent = isEnglish ? nav[key] : ({
