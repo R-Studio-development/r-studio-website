@@ -284,6 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
             grid.querySelectorAll(".shop-product").forEach(card=>{
                 const product=products[Number(card.dataset.product)], show=activeCategory==="all"||product.category===activeCategory;
                 card.hidden=!show; if(show) visible++;
+                card.querySelector(".product-meta b").textContent=productName(product);
+                card.querySelector(".product-meta small").textContent=productLabel(product);
             });
             document.getElementById("shop-result-count").textContent=String(visible).padStart(2,"0")+" OBJECTS";
             playground.querySelectorAll("[data-category]").forEach(button=>{const active=button.dataset.category===activeCategory;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
