@@ -1037,3 +1037,44 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 .hero-playground .playground-stage .is-dragging{cursor:grabbing!important;z-index:8;transition:none!important;}
 .hero-playground .playground-stage .is-dragged{filter:drop-shadow(0 8px 18px rgba(0,0,0,.24));}
 @media(max-width:700px){.drag-mode-toggle,.drag-reset{font-size:.44rem;padding:5px 6px;}.drag-mode-toggle{margin-left:auto;}}
+
+/* ===== DISTINCT PLAYGROUND ENVIRONMENT =====
+   A dedicated surface that separates the interactive hero from the site
+   without introducing a competing accent palette. */
+.hero-playground-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(57, 91, 174, .16), transparent 46%),
+    radial-gradient(ellipse at 18% 82%, rgba(69, 226, 242, .055), transparent 38%),
+    linear-gradient(135deg, #0B1428 0%, #0D1930 52%, #0A1428 100%);
+  border-top: 1px solid rgba(126, 158, 255, .13);
+  border-bottom: 1px solid rgba(126, 158, 255, .13);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.018),
+    inset 0 -1px 0 rgba(0,0,0,.2);
+}
+.hero-playground-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .13;
+  background-image:
+    linear-gradient(rgba(139,165,255,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,165,255,.10) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 68% 50%, #000 0%, transparent 76%);
+}
+.hero-playground-section .hero-shell {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 700px) {
+  .hero-playground-section {
+    background:
+      radial-gradient(ellipse at 50% 34%, rgba(57, 91, 174, .14), transparent 54%),
+      linear-gradient(160deg, #0B1428 0%, #0D1930 58%, #0A1428 100%);
+  }
+}
