@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
         const themeButtons = playground.querySelectorAll(".theme-swatch");
         const remix = document.getElementById("playground-remix");
-        const isEnglish = document.documentElement.lang === "en";
+        let isEnglish = document.documentElement.lang === "en";
         // Mini design editor: select, drag, resize, snap and nudge storefront elements.
         const dragToggle = document.getElementById("playground-drag-toggle");
         const dragReset = document.getElementById("playground-drag-reset");
@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.querySelector(".product-meta b").textContent=productName(product);
                 card.querySelector(".product-meta small").textContent=productLabel(product);
             });
-            document.getElementById("shop-result-count").textContent=String(visible).padStart(2,"0")+" OBJECTS";
+            document.getElementById("shop-result-count").textContent=isEnglish?String(visible).padStart(2,"0")+" OBJECTS":visible.toLocaleString("fa-IR")+" محصول";
             playground.querySelectorAll("[data-category]").forEach(button=>{const active=button.dataset.category===activeCategory;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
         };
         const openProduct=index=>{
@@ -315,6 +315,20 @@ document.addEventListener("DOMContentLoaded", () => {
             target.innerHTML=entries.length?entries.map(([key,item])=>'<div class="cart-line"><span class="cart-line-art art-'+["chair","speaker","lamp","bag"][item.index]+'"></span><span><b>'+productName(item)+'</b><small>'+item.finish+' · '+(isEnglish?'Qty ':'تعداد ')+item.qty+'</small></span><strong>'+money(item.qty*item.price)+'</strong><button type="button" data-remove="'+key+'" aria-label="'+(isEnglish?"Remove ":"حذف ")+productName(item)+'">×</button></div>').join(""):(isEnglish?'<p>Your bag is waiting for something good.</p>':'<p>سبد خریدت منتظر انتخاب توست.</p>');
             target.querySelectorAll("[data-remove]").forEach(button=>button.addEventListener("click",()=>{delete cart[button.dataset.remove];renderCart();}));
         };
+        document.addEventListener("r-studio:languagechange", event => {
+            isEnglish = event.detail?.language === "en";
+            renderGrid();
+            renderCart();
+            if (detail && !detail.hidden) {
+                const product = products[activeProduct];
+                document.getElementById("detail-name").textContent = productName(product);
+                document.getElementById("detail-category").textContent = productLabel(product).toUpperCase();
+                document.getElementById("detail-description").textContent = productDescription(product);
+                document.getElementById("detail-swatches").querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-label", productFinish(product)[index]));
+                document.getElementById("preview-selection").textContent = isEnglish ? "VIEWING / " + product.name.toUpperCase() : "در حال مشاهده / " + product.nameFa;
+            }
+            setDragMode(dragMode);
+        });
         const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
         grid.querySelectorAll(".shop-product").forEach(card=>card.addEventListener("click",()=>{if(suppressProductClick)return;openProduct(Number(card.dataset.product));}));
         playground.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{activeCategory=button.dataset.category;renderGrid();}));
