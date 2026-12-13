@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hamburger.setAttribute("aria-expanded", "false");
     };
     if (hamburger && navLinks) {
-        hamburger.setAttribute("aria-label", "باز کردن منو");
+        hamburger.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "باز کردن منو");
         hamburger.setAttribute("aria-expanded", "false");
         hamburger.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("active");
