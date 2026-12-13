@@ -118,55 +118,137 @@ document.addEventListener("DOMContentLoaded", () => {
         const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
         const themeButtons = playground.querySelectorAll(".theme-swatch");
         const remix = document.getElementById("playground-remix");
-        // Optional freeform layout mode: drag selected storefront elements inside the stage.
+        // Mini design editor: select, drag, resize, snap and nudge storefront elements.
         const dragToggle = document.getElementById("playground-drag-toggle");
         const dragReset = document.getElementById("playground-drag-reset");
         const dragTargets = () => [...playground.querySelectorAll(".shop-nav, .shop-toolbar, .shop-categories, .shop-product")];
-        let dragMode = false, activeDrag = null, suppressProductClick = false;
-        const resetDraggedElements = () => dragTargets().forEach(node => {
-            node.style.removeProperty("--drag-x"); node.style.removeProperty("--drag-y");
-            node.classList.remove("is-dragged");
+        let dragMode = false, activePointer = null, selectedNode = null, suppressProductClick = false;
+        const readOffset = node => ({
+            x: parseFloat(node.style.getPropertyValue("--drag-x")) || 0,
+            y: parseFloat(node.style.getPropertyValue("--drag-y")) || 0
         });
+        const clearSelection = () => {
+            playground.querySelectorAll(".is-editor-selected").forEach(node => node.classList.remove("is-editor-selected"));
+            selectedNode = null;
+        };
+        const selectNode = node => {
+            clearSelection();
+            selectedNode = node;
+            node.classList.add("is-editor-selected");
+            node.focus?.({ preventScroll: true });
+        };
+        const removeHandles = () => playground.querySelectorAll(".editor-resize-handle").forEach(handle => handle.remove());
+        const resetDraggedElements = () => {
+            dragTargets().forEach(node => {
+                node.style.removeProperty("--drag-x");
+                node.style.removeProperty("--drag-y");
+                node.style.removeProperty("--editor-scale");
+                node.classList.remove("is-dragged", "is-editor-selected");
+            });
+            clearSelection();
+            removeHandles();
+            updateEditorStatus(isEnglish ? "Layout restored" : "چیدمان به حالت اولیه برگشت");
+        };
+        const status = document.createElement("span");
+        status.className = "editor-status";
+        status.setAttribute("aria-live", "polite");
+        status.textContent = isEnglish ? "Select an element to edit" : "یک جزء را برای ویرایش انتخاب کن";
+        dragReset?.parentElement?.append(status);
+        function updateEditorStatus(message) { status.textContent = message; }
         const setDragMode = enabled => {
             dragMode = enabled;
             playground.classList.toggle("is-drag-mode", enabled);
             dragToggle?.classList.toggle("is-active", enabled);
             dragToggle?.setAttribute("aria-pressed", String(enabled));
-            dragToggle?.setAttribute("aria-label", enabled ? (isEnglish ? "Turn off element moving" : "پایان جابجایی اجزا") : (isEnglish ? "Turn on element moving" : "شروع جابجایی اجزا"));
+            dragToggle?.setAttribute("aria-label", enabled ? (isEnglish ? "Exit design editor" : "خروج از ویرایشگر") : (isEnglish ? "Open design editor" : "باز کردن ویرایشگر طراحی"));
+            if (!enabled) { clearSelection(); removeHandles(); }
+            updateEditorStatus(enabled
+                ? (isEnglish ? "Editor on · drag, resize or use arrow keys" : "ویرایشگر فعال · بکش، تغییر اندازه بده یا از کلیدهای جهت‌دار استفاده کن")
+                : (isEnglish ? "Preview mode" : "حالت پیش‌نمایش"));
+        };
+        const snap = value => Math.round(value / 8) * 8;
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const addResizeHandle = node => {
+            removeHandles();
+            const handle = document.createElement("span");
+            handle.className = "editor-resize-handle";
+            handle.setAttribute("role", "presentation");
+            node.append(handle);
         };
         dragToggle?.addEventListener("click", () => setDragMode(!dragMode));
         dragReset?.addEventListener("click", resetDraggedElements);
+
         dragTargets().forEach(node => {
+            node.setAttribute("tabindex", "0");
             node.addEventListener("pointerdown", event => {
-                if (!dragMode || event.button !== 0 || event.target.closest("button:not(.shop-product)")) return;
+                if (!dragMode || event.button !== 0 || event.target.closest("button")) return;
+                const isResize = event.target.closest(".editor-resize-handle");
+                selectNode(node);
+                addResizeHandle(node);
                 const rect = node.getBoundingClientRect();
                 const stageRect = stage.getBoundingClientRect();
-                activeDrag = { node, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY,
-                    baseX:parseFloat(node.style.getPropertyValue("--drag-x")) || 0,
-                    baseY:parseFloat(node.style.getPropertyValue("--drag-y")) || 0,
-                    stageRect, width:rect.width, height:rect.height, moved:false };
+                const offset = readOffset(node);
+                activePointer = {
+                    node, pointerId: event.pointerId, mode: isResize ? "resize" : "move",
+                    startX: event.clientX, startY: event.clientY,
+                    baseX: offset.x, baseY: offset.y,
+                    baseWidth: rect.width, baseHeight: rect.height,
+                    stageRect, moved: false
+                };
                 node.setPointerCapture(event.pointerId);
                 node.classList.add("is-dragging");
                 event.preventDefault();
             });
             node.addEventListener("pointermove", event => {
-                if (!activeDrag || activeDrag.node !== node || activeDrag.pointerId !== event.pointerId) return;
-                const d=activeDrag, dx=event.clientX-d.startX, dy=event.clientY-d.startY;
-                if (Math.abs(dx)+Math.abs(dy)>4) d.moved=true;
-                const x=Math.max(-rectLimit(d.width,d.stageRect.width),Math.min(rectLimit(d.width,d.stageRect.width),d.baseX+dx));
-                const y=Math.max(-rectLimit(d.height,d.stageRect.height),Math.min(rectLimit(d.height,d.stageRect.height),d.baseY+dy));
-                node.style.setProperty("--drag-x",x+"px"); node.style.setProperty("--drag-y",y+"px");
-                if(d.moved) { node.classList.add("is-dragged"); suppressProductClick=true; }
+                const d = activePointer;
+                if (!d || d.node !== node || d.pointerId !== event.pointerId) return;
+                const dx = event.clientX - d.startX, dy = event.clientY - d.startY;
+                if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+                if (d.mode === "resize") {
+                    const scale = clamp(Math.max((d.baseWidth + dx) / d.baseWidth, (d.baseHeight + dy) / d.baseHeight), .72, 1.65);
+                    node.style.setProperty("--editor-scale", scale.toFixed(3));
+                    updateEditorStatus((isEnglish ? "Scale " : "اندازه ") + Math.round(scale * 100) + "%");
+                } else {
+                    const x = snap(clamp(d.baseX + dx, -d.stageRect.width * .42, d.stageRect.width * .42));
+                    const y = snap(clamp(d.baseY + dy, -d.stageRect.height * .42, d.stageRect.height * .42));
+                    node.style.setProperty("--drag-x", x + "px");
+                    node.style.setProperty("--drag-y", y + "px");
+                    updateEditorStatus("X " + Math.round(x) + " · Y " + Math.round(y));
+                }
+                if (d.moved) {
+                    node.classList.add("is-dragged");
+                    suppressProductClick = true;
+                }
             });
-            const finishDrag = event => {
-                if (!activeDrag || activeDrag.node !== node || activeDrag.pointerId !== event.pointerId) return;
-                node.classList.remove("is-dragging"); activeDrag=null;
-                if(suppressProductClick) setTimeout(()=>{suppressProductClick=false;},0);
+            const finish = event => {
+                if (!activePointer || activePointer.node !== node || activePointer.pointerId !== event.pointerId) return;
+                const moved = activePointer.moved;
+                node.classList.remove("is-dragging");
+                activePointer = null;
+                if (moved) window.setTimeout(() => { suppressProductClick = false; }, 80);
             };
-            node.addEventListener("pointerup",finishDrag);
-            node.addEventListener("pointercancel",finishDrag);
+            node.addEventListener("pointerup", finish);
+            node.addEventListener("pointercancel", finish);
+            node.addEventListener("click", event => {
+                if (!dragMode) return;
+                if (suppressProductClick) { event.preventDefault(); event.stopPropagation(); suppressProductClick = false; return; }
+                selectNode(node);
+                addResizeHandle(node);
+                updateEditorStatus(isEnglish ? "Selected · drag to move, corner to resize" : "انتخاب شد · برای جابه‌جایی بکش، گوشه را برای تغییر اندازه بگیر");
+            }, true);
+            node.addEventListener("keydown", event => {
+                if (!dragMode || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)) return;
+                event.preventDefault();
+                selectNode(node);
+                const offset = readOffset(node), step = event.shiftKey ? 24 : 8;
+                const x = offset.x + (event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0);
+                const y = offset.y + (event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0);
+                node.style.setProperty("--drag-x", snap(x) + "px");
+                node.style.setProperty("--drag-y", snap(y) + "px");
+                addResizeHandle(node);
+                updateEditorStatus("X " + snap(x) + " · Y " + snap(y));
+            });
         });
-        function rectLimit(size, available) { return Math.max(12,(available-size)/2); }
         const isEnglish = document.documentElement.lang === "en";
         playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
         const products = [
