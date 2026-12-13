@@ -70,27 +70,78 @@
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-fullwidth">
+    <!-- Interactive Hero Playground -->
+    <section class="hero hero-playground-section">
+        <div class="hero-shell">
             <div class="hero-text">
-                <h1>طراحی وب برای <span class="highlight">فردا</span></h1>
-                <div class="typing-wrapper">
-                    <span id="typed-text"></span><span class="cursor">|</span>
+                <span class="hero-eyebrow"><i></i><span data-fa="استودیوی تجربه‌های دیجیتال" data-en="DIGITAL EXPERIENCE STUDIO">استودیوی تجربه‌های دیجیتال</span></span>
+                <h1 data-fa="فقط تماشا نکن؛<br><span class="highlight">خلقش کن.</span>" data-en="Don't just browse.<br><span class='highlight'>Make something.</span>">فقط تماشا نکن؛<br><span class="highlight">خلقش کن.</span></h1>
+                <div class="typing-wrapper"><span id="typed-text"></span><span class="cursor">|</span></div>
+                <p data-fa="چند انتخاب ساده کن و ببین یک تجربه دیجیتال چطور جلوی چشم‌هایت شکل می‌گیرد. این فقط یک پیش‌نمایش نیست؛ زمین بازی توست." data-en="Make a few choices and watch a digital experience take shape. This isn't just a mockup — it's your playground.">چند انتخاب ساده کن و ببین یک تجربه دیجیتال چطور جلوی چشم‌هایت شکل می‌گیرد. این فقط یک پیش‌نمایش نیست؛ زمین بازی توست.</p>
+                <div class="hero-actions">
+                    <a href="contact.html" class="btn" data-fa="ایده‌ات را به واقعیت تبدیل کنیم" data-en="Let's build your idea">ایده‌ات را به واقعیت تبدیل کنیم</a>
+                    <a href="portfolio.html" class="hero-text-link" data-fa="دیدن پروژه‌های واقعی" data-en="Explore real projects">دیدن پروژه‌های واقعی</a>
                 </div>
-                <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; max-width: 500px; line-height: 1.8;">سایت‌هایی سریع، مدرن و کاملاً اختصاصی برای رشد کسب‌وکار شما.</p>
-                <a href="contact.html" class="btn">شروع پروژه</a>
+                <div class="hero-proof"><span class="proof-dot"></span><span data-fa="یک تجربه کوچک؛ نمونه‌ای از چیزی که می‌سازیم." data-en="A small taste of what we can build.">یک تجربه کوچک؛ نمونه‌ای از چیزی که می‌سازیم.</span></div>
             </div>
-            
-            <div class="hero-video">
-                <div class="hero-interface" aria-label="پیش‌نمایش رابط‌های طراحی وب">
-                    <div class="interface-orbit orbit-one"></div><div class="interface-orbit orbit-two"></div>
-                    <div class="interface-core"><span class="core-mark">R<span>.</span></span><small>DESIGN / DEVELOP / DEPLOY</small></div>
-                    <div class="interface-window window-main"><div class="window-top"><span></span><span></span><span></span><b>r-studio / experience</b></div>
-                    <div class="window-content"><div class="window-kicker">DIGITAL EXPERIENCES</div><div class="window-heading">Build beyond<br><em>the ordinary.</em></div><div class="window-lines"><i></i><i></i><i></i></div><div class="window-action">EXPLORE <b>↗</b></div></div></div>
-                    <div class="interface-float float-code"><span>01 / FRONT-END</span><strong>&lt;design /&gt;</strong><small>pixel-perfect systems</small></div>
-                    <div class="interface-float float-speed"><b>98</b><span>PERFORMANCE</span><i></i></div>
-                    <div class="interface-cross cross-a">+</div><div class="interface-cross cross-b">+</div></div>
+
+            <div class="hero-playground" id="hero-playground" aria-label="Interactive website design playground">
+                <div class="playground-chrome">
+                    <div class="chrome-dots"><i></i><i></i><i></i></div>
+                    <span>R.STUDIO / PLAYGROUND</span>
+                    <span class="live-indicator"><i></i> LIVE</span>
+                </div>
+                <div class="playground-stage" data-theme="cyan" data-layout="store">
+                    <div class="stage-grid"></div>
+                    <div class="playground-site" id="playground-site">
+                        <div class="preview-nav">
+                            <b class="preview-brand">NOVA<span>.</span></b>
+                            <div class="preview-nav-links"><i></i><i></i><i></i></div>
+                            <span class="preview-menu-mark">☰</span>
+                        </div>
+                        <div class="preview-hero-content">
+                            <div class="preview-copy">
+                                <small class="preview-kicker" data-fa="فراتر از معمول" data-en="BEYOND ORDINARY">فراتر از معمول</small>
+                                <strong class="preview-headline" data-fa="ایده‌هایت را<br>قابل لمس کن." data-en="Make your<br>ideas tangible.">ایده‌هایت را<br>قابل لمس کن.</strong>
+                                <span class="preview-description"></span>
+                                <span class="preview-cta" data-fa="شروع کن" data-en="GET STARTED">شروع کن <b>↗</b></span>
+                            </div>
+                            <div class="preview-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-shape"></div><div class="art-spark">✳</div></div>
+                        </div>
+                        <div class="preview-cards" id="preview-cards">
+                            <div class="preview-card card-a"><i></i><b></b><span></span></div>
+                            <div class="preview-card card-b"><i></i><b></b><span></span></div>
+                            <div class="preview-card card-c"><i></i><b></b><span></span></div>
+                        </div>
+                        <div class="preview-selection" id="preview-selection" aria-live="polite">SELECT AN ELEMENT</div>
+                    </div>
+                    <div class="playground-cursor cursor-one" aria-hidden="true"></div>
+                    <div class="playground-cursor cursor-two" aria-hidden="true"></div>
+                    <span class="stage-coordinate coordinate-a">35° 41' N</span>
+                    <span class="stage-coordinate coordinate-b">INTERACTIVE / 001</span>
+                </div>
+                <div class="playground-controls">
+                    <div class="control-group layout-controls">
+                        <span class="control-label" data-fa="نوع تجربه" data-en="EXPERIENCE">نوع تجربه</span>
+                        <div class="control-options" role="group" aria-label="Choose a website type">
+                            <button type="button" class="play-control is-active" data-layout="store" data-fa="فروشگاه" data-en="Store">فروشگاه</button>
+                            <button type="button" class="play-control" data-layout="portfolio" data-fa="نمونه‌کار" data-en="Portfolio">نمونه‌کار</button>
+                            <button type="button" class="play-control" data-layout="studio" data-fa="استودیو" data-en="Studio">استودیو</button>
+                        </div>
+                    </div>
+                    <div class="control-bottom-row">
+                        <div class="control-group">
+                            <span class="control-label" data-fa="رنگ‌بندی" data-en="COLOR SYSTEM">رنگ‌بندی</span>
+                            <div class="theme-options" role="group" aria-label="Choose a color theme">
+                                <button type="button" class="theme-swatch is-active" data-theme="cyan" aria-label="Cyan theme"></button>
+                                <button type="button" class="theme-swatch" data-theme="violet" aria-label="Violet theme"></button>
+                                <button type="button" class="theme-swatch" data-theme="lime" aria-label="Lime theme"></button>
+                            </div>
+                        </div>
+                        <button type="button" class="remix-button" id="playground-remix"><span>↻</span><span data-fa="غافلگیرم کن" data-en="Surprise me">غافلگیرم کن</span></button>
+                    </div>
+                    <p class="playground-hint" data-fa="روی کارت‌ها بزن، سبک را عوض کن و نتیجه را ببین." data-en="Tap the cards, switch the style and see what happens.">روی کارت‌ها بزن، سبک را عوض کن و نتیجه را ببین.</p>
+                </div>
             </div>
         </div>
     </section>
