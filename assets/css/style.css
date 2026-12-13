@@ -751,8 +751,8 @@ html[dir="ltr"] .contact-form input, html[dir="ltr"] .contact-form textarea { te
 .control-options {display:flex;gap:5px;flex-wrap:wrap;}
 .play-control {padding:6px 12px;border:1px solid rgba(133,157,211,.2);border-radius:5px;background:transparent;color:#9CAECC;font:500 .7rem 'Vazirmatn','Space Grotesk',sans-serif;cursor:pointer;transition:all .2s;}
 .play-control:hover,.play-control.is-active {color:#07101F;background:var(--cyan);border-color:var(--cyan);}
-.playground-stage[data-theme="violet"] ~ .playground-controls .play-control.is-active {background:#AD8BFF;border-color:#AD8BFF;}
-.playground-stage[data-theme="lime"] ~ .playground-controls .play-control.is-active {background:#B9F36B;border-color:#B9F36B;}
+.hero-playground[data-theme="violet"] .play-control.is-active {background:#AD8BFF;border-color:#AD8BFF;}
+.hero-playground[data-theme="lime"] .play-control.is-active {background:#B9F36B;border-color:#B9F36B;}
 .control-bottom-row {display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
 .theme-options {display:flex;gap:8px;align-items:center;}
 .theme-swatch {width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-radius:50%;background:#45E2F2;cursor:pointer;box-shadow:0 0 0 0 transparent;transition:transform .2s,box-shadow .2s;}
