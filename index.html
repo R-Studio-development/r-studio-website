@@ -292,6 +292,7 @@
         <!-- Load Home Portfolio -->
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
+            const isEnglish = document.documentElement.lang === "en";
             const container = document.getElementById('homePortfolioContainer');
             if (!container) return;
 
