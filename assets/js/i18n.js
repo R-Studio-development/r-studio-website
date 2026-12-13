@@ -360,6 +360,7 @@
       toggle.textContent = isEnglish ? "FA" : "EN";
       toggle.setAttribute("aria-label", isEnglish ? "Switch to Persian" : "Switch to English");
     }
+    document.dispatchEvent(new CustomEvent("r-studio:languagechange", { detail: { language: isEnglish ? "en" : "fa" } }));
   }
 
   function init() {
@@ -382,7 +383,7 @@
       document.body.appendChild(toggle);
     }
     if (localStorage.getItem("r-studio-language") === "en") applyLanguage("en");
-    else { persianPlaygroundCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode)); applyPlaygroundAria(false); }
+    else { persianPlaygroundCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode)); applyPlaygroundAria(false); document.dispatchEvent(new CustomEvent("r-studio:languagechange", { detail: { language: "fa" } })); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
