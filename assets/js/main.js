@@ -266,11 +266,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
         const products = [
-            {name:"Arc Lounge Chair",category:"living",label:"Living / 01",price:420,description:"A sculptural silhouette made for slow afternoons and long conversations.",finish:["Sand","Ink","Moss"]},
-            {name:"Mono Speaker",category:"tech",label:"Tech / 02",price:185,description:"Small in footprint. Big on atmosphere. Sound, stripped back to its essentials.",finish:["Cloud","Graphite","Cobalt"]},
-            {name:"Halo Table Light",category:"living",label:"Living / 03",price:240,description:"A soft, ambient glow with a shape that feels quietly unexpected.",finish:["Ivory","Black","Amber"]},
-            {name:"Everyday Tote",category:"wear",label:"Wear / 04",price:68,description:"An uncomplicated everyday companion, thoughtfully made to go everywhere.",finish:["Natural","Onyx","Olive"]}
+            {name:"Arc Lounge Chair",nameFa:"صندلی آرک",category:"living",label:"Living / 01",labelFa:"خانه / ۰۱",price:420,description:"A sculptural silhouette made for slow afternoons and long conversations.",descriptionFa:"فرمی مجسمه‌وار برای بعدازظهرهای آرام و گفت‌وگوهای طولانی.",finish:["Sand","Ink","Moss"],finishFa:["شن‌ای","جوهر","خزه‌ای"]},
+            {name:"Mono Speaker",nameFa:"اسپیکر مونو",category:"tech",label:"Tech / 02",labelFa:"تکنولوژی / ۰۲",price:185,description:"Small in footprint. Big on atmosphere. Sound, stripped back to its essentials.",descriptionFa:"ابعادی جمع‌وجور با صدایی پرقدرت؛ بازگشت صدا به جوهره‌ی اصلی‌اش.",finish:["Cloud","Graphite","Cobalt"],finishFa:["ابری","گرافیتی","لاجوردی"]},
+            {name:"Halo Table Light",nameFa:"چراغ رومیزی هالو",category:"living",label:"Living / 03",labelFa:"خانه / ۰۳",price:240,description:"A soft, ambient glow with a shape that feels quietly unexpected.",descriptionFa:"نوری ملایم و فضاساز با فرمی ساده و درعین‌حال متفاوت.",finish:["Ivory","Black","Amber"],finishFa:["عاجی","مشکی","کهربایی"]},
+            {name:"Everyday Tote",nameFa:"کیف روزمره",category:"wear",label:"Wear / 04",labelFa:"پوشیدنی / ۰۴",price:68,description:"An uncomplicated everyday companion, thoughtfully made to go everywhere.",descriptionFa:"همراهی ساده و کاربردی برای هر روز؛ با طراحی‌شده برای همه‌جا.",finish:["Natural","Onyx","Olive"],finishFa:["طبیعی","اونیکس","زیتونی"]}
         ];
+        const productName = product => isEnglish ? product.name : product.nameFa;
+        const productLabel = product => isEnglish ? product.label : product.labelFa;
+        const productDescription = product => isEnglish ? product.description : product.descriptionFa;
+        const productFinish = product => isEnglish ? product.finish : product.finishFa;
         const grid=document.getElementById("shop-product-grid"), detail=document.getElementById("shop-product-detail"), cartPanel=document.getElementById("shop-cart-panel");
         const cart={}, selectedFinish={}, qtyOutput=document.getElementById("shop-qty");
         let activeProduct=0, quantity=1, activeCategory="all", cartOpen=false;
@@ -286,18 +290,18 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         const openProduct=index=>{
             activeProduct=index; quantity=1; const product=products[index];
-            document.getElementById("detail-name").textContent=product.name;
-            document.getElementById("detail-category").textContent=product.label.toUpperCase();
-            document.getElementById("detail-description").textContent=product.description;
+            document.getElementById("detail-name").textContent=productName(product);
+            document.getElementById("detail-category").textContent=productLabel(product).toUpperCase();
+            document.getElementById("detail-description").textContent=productDescription(product);
             document.getElementById("detail-price").textContent=money(product.price);
             document.getElementById("detail-art").className="detail-art product-art art-"+["chair","speaker","lamp","bag"][index];
             qtyOutput.textContent=quantity;
             playground.querySelectorAll(".shop-product").forEach(card=>card.classList.toggle("is-picked",Number(card.dataset.product)===index));
             const swatches=document.getElementById("detail-swatches");
-            swatches.querySelectorAll("button").forEach((button,i)=>{button.classList.toggle("is-active",i===(selectedFinish[index]||0));button.setAttribute("aria-label",product.finish[i]);});
+            swatches.querySelectorAll("button").forEach((button,i)=>{button.classList.toggle("is-active",i===(selectedFinish[index]||0));button.setAttribute("aria-label",productFinish(product)[i]);});
             document.getElementById("shop-feedback").textContent="";
             grid.hidden=true; detail.hidden=false; cartPanel.hidden=true; cartOpen=false;
-            document.getElementById("preview-selection").textContent="VIEWING / "+product.name.toUpperCase();
+            document.getElementById("preview-selection").textContent=isEnglish?"VIEWING / "+product.name.toUpperCase():"در حال مشاهده / "+product.nameFa;
         };
         const renderCart=()=>{
             const entries=Object.entries(cart).filter(([,item])=>item.qty>0);
@@ -312,16 +316,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
         grid.querySelectorAll(".shop-product").forEach(card=>card.addEventListener("click",()=>{if(suppressProductClick)return;openProduct(Number(card.dataset.product));}));
         playground.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{activeCategory=button.dataset.category;renderGrid();}));
-        document.getElementById("shop-back").addEventListener("click",()=>{detail.hidden=true;grid.hidden=false;document.getElementById("preview-selection").textContent="SELECT AN OBJECT";});
+        document.getElementById("shop-back").addEventListener("click",()=>{detail.hidden=true;grid.hidden=false;document.getElementById("preview-selection").textContent=isEnglish?"SELECT AN OBJECT":"یک محصول را انتخاب کن";});
         document.getElementById("shop-qty-minus").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyOutput.textContent=quantity;});
         document.getElementById("shop-qty-plus").addEventListener("click",()=>{quantity=Math.min(9,quantity+1);qtyOutput.textContent=quantity;});
         document.getElementById("detail-swatches").querySelectorAll("button").forEach((button,index)=>button.addEventListener("click",()=>{selectedFinish[activeProduct]=index;document.querySelectorAll("#detail-swatches button").forEach((item,i)=>item.classList.toggle("is-active",i===index));}));
         document.getElementById("shop-add-button").addEventListener("click",()=>{
-            const product=products[activeProduct], finish=product.finish[selectedFinish[activeProduct]||0], key=activeProduct+"-"+finish;
+            const product=products[activeProduct], finish=productFinish(product)[selectedFinish[activeProduct]||0], key=activeProduct+"-"+finish;
             if(!cart[key])cart[key]={...product,index:activeProduct,finish,qty:0};
             cart[key].qty+=quantity;renderCart();
-            document.getElementById("shop-feedback").textContent=quantity+" × "+product.name+" ADDED TO YOUR BAG";
-            document.getElementById("preview-selection").textContent="BAG UPDATED / "+document.getElementById("shop-cart-count").textContent+" ITEMS";
+            document.getElementById("shop-feedback").textContent=isEnglish?quantity+" × "+product.name+" ADDED TO YOUR BAG":quantity.toLocaleString("fa-IR")+" × "+product.nameFa+" به سبد خرید اضافه شد";
+            document.getElementById("preview-selection").textContent=isEnglish?"BAG UPDATED / "+document.getElementById("shop-cart-count").textContent+" ITEMS":"سبد خرید به‌روز شد / "+Number(document.getElementById("shop-cart-count").textContent).toLocaleString("fa-IR")+" محصول";
         });
         document.getElementById("shop-cart-trigger").addEventListener("click",()=>{detail.hidden=true;grid.hidden=true;cartPanel.hidden=false;cartOpen=true;});
         document.getElementById("shop-cart-close").addEventListener("click",()=>{cartPanel.hidden=true;cartOpen=false;grid.hidden=false;});
@@ -333,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
         layoutButtons.forEach(button=>button.addEventListener("click",()=>{
             const layout=button.dataset.layout;stage.dataset.layout=layout;
             layoutButtons.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
-            const copy={store:"STORE EXPERIENCE",portfolio:"PORTFOLIO MODE",studio:"STUDIO MODE"};
+            const copy=isEnglish?{store:"STORE EXPERIENCE",portfolio:"PORTFOLIO MODE",studio:"STUDIO MODE"}:{store:"تجربه فروشگاهی",portfolio:"حالت نمونه‌کار",studio:"حالت استودیو"};
             document.getElementById("preview-selection").textContent=copy[layout];
             if(layout!=="store"){activeCategory=layout==="portfolio"?"living":"tech";renderGrid();}else{activeCategory="all";renderGrid();}
         }));
@@ -349,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
             layoutButtons.forEach(item=>{const active=item.dataset.layout===layout;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
             activeCategory=layout==="store"?"all":layout==="portfolio"?"living":"tech";renderGrid();
             playground.classList.remove("is-remixing");void playground.offsetWidth;playground.classList.add("is-remixing");
-            document.getElementById("preview-selection").textContent="NEW EXPERIENCE / "+layout.toUpperCase();
+            document.getElementById("preview-selection").textContent=isEnglish?"NEW EXPERIENCE / "+layout.toUpperCase():"تجربه جدید / "+({store:"فروشگاه",portfolio:"نمونه‌کار",studio:"استودیو"}[layout]);
         });
         renderGrid();renderCart();
     }
