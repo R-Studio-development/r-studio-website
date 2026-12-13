@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Homepage typing line
     const typedSpan = document.getElementById("typed-text");
     if (typedSpan) {
-        const texts = ["سایت اختصاصی برای برند شما", "طراحی مدرن، سریع و هدفمند", "تجربه‌ای که ماندگار می‌شود"];
+        const texts = document.documentElement.lang === "en" ? ["Custom websites for ambitious brands", "Modern design. Thoughtful engineering.", "Digital experiences that stay memorable."] : ["سایت اختصاصی برای برند شما", "طراحی مدرن، سریع و هدفمند", "تجربه‌ای که ماندگار می‌شود"];
         let index = 0, charIndex = 0, deleting = false;
         const typeEffect = () => {
             const current = texts[index];
