@@ -223,7 +223,8 @@
     const isEnglish = language === "en";
     document.documentElement.lang = isEnglish ? "en" : "fa";
     document.documentElement.dir = isEnglish ? "ltr" : "rtl";
-    document.body.classList.toggle("is-english", isEnglish);\n    applyPlaygroundAria(isEnglish);
+    document.body.classList.toggle("is-english", isEnglish);
+    applyPlaygroundAria(isEnglish);
     document.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
     const menuButton = document.querySelector(".hamburger");
     if (menuButton) menuButton.setAttribute("aria-label", isEnglish ? "Open menu" : "باز کردن منو");
