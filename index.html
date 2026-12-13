@@ -273,8 +273,8 @@
                             <p class="testimonial-text">${escapeReviewHTML(review.review)}</p>
                             <div class="testimonial-author">
                                 <div class="author-info">
-                                    <h4>${escapeHTML(review.name)}</h4>
-                                    <span>${escapeHTML(review.business)}</span>
+                                    <h4>${escapeReviewHTML(review.name)}</h4>
+                                    <span>${escapeReviewHTML(review.business)}</span>
                                 </div>
                             </div>
                         `;
@@ -297,7 +297,7 @@
             if (!container) return;
 
             try {
-                const response = await fetch('/api/portfolio-list');
+                const response = await fetch('/api/portfolio-list?limit=2', { headers: { Accept: "application/json" } });
                 const data = await response.json();
 
                 if (data.portfolio && data.portfolio.length > 0) {
@@ -307,13 +307,13 @@
                         const card = document.createElement('div');
                         card.className = 'portfolio-item';
                         
-                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
+                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapePortfolioHTML(t.trim())}</span>`).join('') : '';
                         
                         card.innerHTML = `
                             <img src="${safePortfolioURL(project.image_url)}" alt="${escapePortfolioHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             <div class="portfolio-info">
-                                <h3>${escapeHTML(project.title)}</h3>
-                                <p>${escapeHTML(project.description)}</p>
+                                <h3>${escapePortfolioHTML(project.title)}</h3>
+                                <p>${escapePortfolioHTML(project.description)}</p>
                                 <div class="portfolio-tags">${tags}</div>
                                 <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${isEnglish ? "View live website" : "مشاهده سایت زنده"}</a>
                             </div>
