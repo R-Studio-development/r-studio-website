@@ -118,6 +118,55 @@ document.addEventListener("DOMContentLoaded", () => {
         const layoutButtons = playground.querySelectorAll("[data-layout].play-control");
         const themeButtons = playground.querySelectorAll(".theme-swatch");
         const remix = document.getElementById("playground-remix");
+        // Optional freeform layout mode: drag selected storefront elements inside the stage.
+        const dragToggle = document.getElementById("playground-drag-toggle");
+        const dragReset = document.getElementById("playground-drag-reset");
+        const dragTargets = () => [...playground.querySelectorAll(".shop-nav, .shop-toolbar, .shop-categories, .shop-product")];
+        let dragMode = false, activeDrag = null, suppressProductClick = false;
+        const resetDraggedElements = () => dragTargets().forEach(node => {
+            node.style.removeProperty("--drag-x"); node.style.removeProperty("--drag-y");
+            node.classList.remove("is-dragged");
+        });
+        const setDragMode = enabled => {
+            dragMode = enabled;
+            playground.classList.toggle("is-drag-mode", enabled);
+            dragToggle?.classList.toggle("is-active", enabled);
+            dragToggle?.setAttribute("aria-pressed", String(enabled));
+            dragToggle?.setAttribute("aria-label", enabled ? (isEnglish ? "Turn off element moving" : "پایان جابجایی اجزا") : (isEnglish ? "Turn on element moving" : "شروع جابجایی اجزا"));
+        };
+        dragToggle?.addEventListener("click", () => setDragMode(!dragMode));
+        dragReset?.addEventListener("click", resetDraggedElements);
+        dragTargets().forEach(node => {
+            node.addEventListener("pointerdown", event => {
+                if (!dragMode || event.button !== 0 || event.target.closest("button:not(.shop-product)")) return;
+                const rect = node.getBoundingClientRect();
+                const stageRect = stage.getBoundingClientRect();
+                activeDrag = { node, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY,
+                    baseX:parseFloat(node.style.getPropertyValue("--drag-x")) || 0,
+                    baseY:parseFloat(node.style.getPropertyValue("--drag-y")) || 0,
+                    stageRect, width:rect.width, height:rect.height, moved:false };
+                node.setPointerCapture(event.pointerId);
+                node.classList.add("is-dragging");
+                event.preventDefault();
+            });
+            node.addEventListener("pointermove", event => {
+                if (!activeDrag || activeDrag.node !== node || activeDrag.pointerId !== event.pointerId) return;
+                const d=activeDrag, dx=event.clientX-d.startX, dy=event.clientY-d.startY;
+                if (Math.abs(dx)+Math.abs(dy)>4) d.moved=true;
+                const x=Math.max(-rectLimit(d.width,d.stageRect.width),Math.min(rectLimit(d.width,d.stageRect.width),d.baseX+dx));
+                const y=Math.max(-rectLimit(d.height,d.stageRect.height),Math.min(rectLimit(d.height,d.stageRect.height),d.baseY+dy));
+                node.style.setProperty("--drag-x",x+"px"); node.style.setProperty("--drag-y",y+"px");
+                if(d.moved) { node.classList.add("is-dragged"); suppressProductClick=true; }
+            });
+            const finishDrag = event => {
+                if (!activeDrag || activeDrag.node !== node || activeDrag.pointerId !== event.pointerId) return;
+                node.classList.remove("is-dragging"); activeDrag=null;
+                if(suppressProductClick) setTimeout(()=>{suppressProductClick=false;},0);
+            };
+            node.addEventListener("pointerup",finishDrag);
+            node.addEventListener("pointercancel",finishDrag);
+        });
+        function rectLimit(size, available) { return Math.max(12,(available-size)/2); }
         const isEnglish = document.documentElement.lang === "en";
         playground.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
         const products = [
@@ -165,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
             target.querySelectorAll("[data-remove]").forEach(button=>button.addEventListener("click",()=>{delete cart[button.dataset.remove];renderCart();}));
         };
         const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
-        grid.querySelectorAll(".shop-product").forEach(card=>card.addEventListener("click",()=>openProduct(Number(card.dataset.product))));
+        grid.querySelectorAll(".shop-product").forEach(card=>card.addEventListener("click",()=>{if(suppressProductClick)return;openProduct(Number(card.dataset.product));}));
         playground.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{activeCategory=button.dataset.category;renderGrid();}));
         document.getElementById("shop-back").addEventListener("click",()=>{detail.hidden=true;grid.hidden=false;document.getElementById("preview-selection").textContent="SELECT AN OBJECT";});
         document.getElementById("shop-qty-minus").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);qtyOutput.textContent=quantity;});
