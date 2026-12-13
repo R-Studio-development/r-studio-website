@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
             window.addEventListener("resize", resize, { passive: true });
             draw();
             document.addEventListener("visibilitychange", () => {
-                if (document.hidden && frame) cancelAnimationFrame(frame);
+                if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
                 else if (!document.hidden && !frame) draw();
             });
         }
