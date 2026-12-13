@@ -913,3 +913,100 @@ html[dir="ltr"] .playground-hint {text-align:left;}
  .cart-panel-foot {flex-wrap:wrap;}
 }
 @media(prefers-reduced-motion:reduce) {.shop-product .product-art{transition:none;}}
+
+
+/* ===== COMPACT DESKTOP PLAYGROUND — ONE-SCREEN FIT ===== */
+@media (min-width: 1101px) {
+  .hero-playground-section {
+    height: 100svh;
+    min-height: 700px;
+    max-height: 1080px;
+    padding: 104px clamp(22px, 3vw, 52px) 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .hero-shell {
+    height: 100%;
+    max-height: 850px;
+    grid-template-columns: minmax(270px, .68fr) minmax(600px, 1.32fr);
+    gap: clamp(22px, 3vw, 48px);
+    align-items: center;
+  }
+  .hero-playground-section .hero-text h1 {
+    font-size: clamp(2.35rem, 3.8vw, 4.1rem);
+    line-height: 1.12;
+    margin-bottom: 12px;
+  }
+  .hero-playground-section .typing-wrapper {
+    font-size: clamp(.95rem, 1.25vw, 1.2rem);
+    min-height: 28px;
+    margin-bottom: 10px;
+  }
+  .hero-playground-section .hero-text > p {
+    font-size: .88rem !important;
+    line-height: 1.8 !important;
+    margin-bottom: 18px !important;
+  }
+  .hero-proof { margin-top: 18px; }
+  .hero-actions .btn { padding: 10px 18px; }
+  .hero-playground {
+    max-width: 900px;
+    max-height: min(660px, calc(100svh - 126px));
+  }
+  .playground-chrome { height: 36px; }
+  .playground-stage {
+    min-height: 0;
+    height: clamp(300px, calc(100svh - 350px), 440px);
+    padding: 10px 5%;
+  }
+  .shop-demo {
+    width: min(100%, 760px);
+    min-height: 0;
+    height: 100%;
+    padding: 12px 16px 9px;
+    position: relative;
+  }
+  .shop-nav { padding-bottom: 8px; }
+  .shop-toolbar { padding: 10px 0 8px; }
+  .shop-title { font-size: clamp(1.35rem, 2vw, 1.8rem); margin-top: 5px; }
+  .shop-categories { padding-bottom: 8px; }
+  .shop-product-grid { padding: 9px 0 8px; gap: 9px; }
+  .product-art { height: clamp(66px, 9vh, 92px); }
+  .product-meta { gap: 2px; padding-top: 5px; }
+  .product-quick { margin-top: 3px; }
+  .shop-demo-foot { padding-top: 6px; }
+  .playground-controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+  }
+  .control-bottom-row { margin-top: 0; justify-content: flex-start; gap: 16px; }
+  .playground-hint { display: none; }
+  .play-control { padding: 5px 9px; }
+  .shop-product-detail,
+  .shop-cart-panel {
+    position: absolute;
+    z-index: 5;
+    inset: 48px 10px 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(var(--accent-rgb), .35);
+    border-radius: 8px;
+    background: rgba(8, 15, 31, .98);
+    box-shadow: 0 18px 55px rgba(0,0,0,.5);
+    overflow: auto;
+  }
+  .detail-layout { grid-template-columns: .9fr 1.1fr; gap: 18px; }
+  .detail-art { height: 190px; }
+  .shop-cart-items { min-height: 70px; max-height: 190px; }
+}
+@media (min-width: 1101px) and (max-height: 820px) {
+  .hero-playground-section { padding-top: 88px; padding-bottom: 12px; min-height: 0; }
+  .hero-shell { gap: 22px; }
+  .hero-playground-section .hero-text h1 { font-size: clamp(2.15rem, 3.3vw, 3.4rem); }
+  .hero-playground-section .hero-text > p { font-size: .82rem !important; margin-bottom: 12px !important; }
+  .hero-playground { max-height: calc(100svh - 100px); }
+  .playground-stage { height: clamp(270px, calc(100svh - 340px), 370px); }
+  .playground-controls { padding: 8px 12px; }
+}
