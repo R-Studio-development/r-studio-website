@@ -71,6 +71,7 @@
     [".footer-cta p", "Let's talk about what we can build together."],
     [".footer-cta .btn", "Start a project"],
     [".footer-contact-minimal a", ["<i class=\"fab fa-whatsapp\"></i> WhatsApp", "<i class=\"fas fa-envelope\"></i> Email"], true],
+    ["footer > .container > p", "© 2026 R Studio | All rights reserved."],
     [".footer-brand p", "Web design for tomorrow."],
     [".footer-bottom p", "© 2026 R Studio | Custom design, no ready-made templates."],
     [".footer-bottom a", "Leave a review"],
@@ -92,7 +93,7 @@
     [".shop-demo-foot span:first-child", "DESIGNED TO FEEL DIFFERENT."],
     [".shop-demo-foot span:last-child", "01 — 04 · FORM STUDIO"],
     ["#preview-selection", "SELECT AN OBJECT"],
-    [".control-group[aria-label] .control-label", ["EXPERIENCE", "COLOR SYSTEM"]]
+    [".control-label", ["EXPERIENCE", "COLOR SYSTEM"]]
   ];
   const extraPageCopy = {
     "services.html": [
@@ -165,6 +166,10 @@
   const persianPlaygroundCopy = [
     [".shop-nav-links span", ["تازه‌ها", "محصولات", "داستان‌ها"]],
     [".shop-overline", "انتخاب روزمره / ۱۴۰۵"],
+    [".product-meta b", ["صندلی آرک", "اسپیکر مونو", "چراغ رومیزی هالو", "کیف روزمره"]],
+    [".product-meta small", ["خانه / ۰۱", "تکنولوژی / ۰۲", "خانه / ۰۳", "پوشیدنی / ۰۴"]],
+    [".product-quick", "مشاهده سریع ↗"],
+    [".control-label", ["نوع تجربه", "رنگ‌بندی"]],
     [".shop-title", "اشیایی با<br><em>شخصیت.</em>", true],
     ["#shop-cart-trigger", "سبد خرید"],
     [".shop-result-count", "۰۴ محصول"],
