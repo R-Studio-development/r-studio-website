@@ -1010,3 +1010,9 @@ html[dir="ltr"] .playground-hint {text-align:left;}
   .playground-stage { height: clamp(270px, calc(100svh - 340px), 370px); }
   .playground-controls { padding: 8px 12px; }
 }
+
+
+/* Keep the hero headline language-exclusive; never inject both translations into one node. */
+.hero-main-title .hero-title-en { display:none; }
+html[lang="en"] .hero-main-title .hero-title-fa { display:none; }
+html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
