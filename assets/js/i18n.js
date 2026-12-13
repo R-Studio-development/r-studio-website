@@ -335,7 +335,6 @@
     if (isEnglish) {
       globalCopy.forEach(([selector, value, mode]) => setValue(selector, value, mode));
       (extraPageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
-      (completePageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
       const description = document.querySelector("meta[name=description]");
       if (description && pageMeta[page]) description.setAttribute("content", pageMeta[page]);
       const ogDescription = document.querySelector("meta[property=\"og:description\"]");
@@ -353,7 +352,7 @@
         "index.html":"خانه","portfolio.html":"نمونه‌کارها","services.html":"خدمات","about.html":"درباره من","contact.html":"تماس"
       }[key]);
     });
-    if (isEnglish) (pageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+    if (isEnglish) {\n      (pageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));\n      (completePageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));\n    }
     else location.reload();
     const toggle = document.querySelector(".language-toggle");
     if (toggle) {
