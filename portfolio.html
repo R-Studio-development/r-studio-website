@@ -84,6 +84,8 @@
     
     <!-- Load Portfolio -->
     <script>
+        const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+        const safeURL = value => { try { const url = new URL(String(value ?? ""), window.location.origin); return ["http:","https:"].includes(url.protocol) ? url.href : "#"; } catch { return "#"; } };
         document.addEventListener("DOMContentLoaded", async () => {
             const container = document.getElementById('portfolioContainer');
             if (!container) return;
@@ -96,38 +98,38 @@
                     container.innerHTML = '';
                     data.portfolio.forEach((project, index) => {
                         const isReverse = index % 2 !== 0;
-                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') : '';
+                        const tags = project.tags ? project.tags.split(',').map(t => `<span class="tag">${escapeHTML(t.trim())}</span>`).join('') : '';
                         
                         const block = document.createElement('div');
                         block.className = `case-study ${isReverse ? 'reverse' : ''}`;
                         
                         block.innerHTML = `
                             <div class="case-study-image">
-                                <img src="${project.image_url}" alt="${project.title}" class="portfolio-img">
+                                <img src="${safeURL(project.image_url)}" alt="${escapeHTML(project.title)}" class="portfolio-img" loading="lazy" decoding="async">
                             </div>
                             <div class="case-study-content">
-                                <h3>${project.title}</h3>
+                                <h3>${escapeHTML(project.title)}</h3>
                                 
                                 ${project.challenge ? `
                                 <div class="case-section">
                                     <h4><i class="fas fa-exclamation-circle"></i> چالش</h4>
-                                    <p>${project.challenge}</p>
+                                    <p>${escapeHTML(project.challenge)}</p>
                                 </div>` : ''}
 
                                 ${project.solution ? `
                                 <div class="case-section">
                                     <h4><i class="fas fa-lightbulb"></i> راه‌حل</h4>
-                                    <p>${project.solution}</p>
+                                    <p>${escapeHTML(project.solution)}</p>
                                 </div>` : ''}
 
                                 ${project.result ? `
                                 <div class="case-section">
                                     <h4><i class="fas fa-chart-line"></i> نتیجه</h4>
-                                    <p>${project.result}</p>
+                                    <p>${escapeHTML(project.result)}</p>
                                 </div>` : ''}
 
                                 <div class="case-tags">${tags}</div>
-                                <a href="${project.live_url}" target="_blank" class="btn">مشاهده سایت زنده</a>
+                                <a href="${safeURL(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn">مشاهده سایت زنده</a>
                             </div>
                         `;
                         container.appendChild(block);
