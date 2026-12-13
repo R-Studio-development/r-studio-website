@@ -1,188 +1,129 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Mobile Menu
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    if (hamburger) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Accessible mobile navigation
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const closeMenu = () => {
+        if (!hamburger || !navLinks) return;
+        navLinks.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
+    };
+    if (hamburger && navLinks) {
+        hamburger.setAttribute("aria-label", "باز کردن منو");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
+            hamburger.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeMenu();
         });
     }
 
-    // 2. Typing Effect (Only on Homepage)
-    const typedSpan = document.getElementById('typed-text');
+    // Homepage typing line
+    const typedSpan = document.getElementById("typed-text");
     if (typedSpan) {
-        const texts = ['سایت اختصاصی برای برند شما', 'طراحی مدرن و سریع', 'تجربه‌ای که ماندگار می‌شود'];
-        let index = 0, charIndex = 0, isDeleting = false;
-
-        function typeEffect() {
+        const texts = ["سایت اختصاصی برای برند شما", "طراحی مدرن، سریع و هدفمند", "تجربه‌ای که ماندگار می‌شود"];
+        let index = 0, charIndex = 0, deleting = false;
+        const typeEffect = () => {
             const current = texts[index];
-            if (!isDeleting) {
-                typedSpan.textContent = current.substring(0, charIndex + 1);
-                charIndex++;
-                if (charIndex === current.length) {
-                    isDeleting = true;
-                    setTimeout(typeEffect, 2000);
-                    return;
-                }
-                setTimeout(typeEffect, 80);
-            } else {
-                typedSpan.textContent = current.substring(0, charIndex - 1);
-                charIndex--;
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    index = (index + 1) % texts.length;
-                    setTimeout(typeEffect, 400);
-                    return;
-                }
-                setTimeout(typeEffect, 50);
+            typedSpan.textContent = current.substring(0, charIndex + (deleting ? 0 : 1));
+            charIndex += deleting ? -1 : 1;
+            if (!deleting && charIndex >= current.length) {
+                deleting = true;
+                window.setTimeout(typeEffect, 1900);
+                return;
             }
-        }
-        typeEffect();
+            if (deleting && charIndex <= 0) {
+                deleting = false;
+                index = (index + 1) % texts.length;
+                window.setTimeout(typeEffect, 450);
+                return;
+            }
+            window.setTimeout(typeEffect, deleting ? 38 : 72);
+        };
+        if (prefersReducedMotion) typedSpan.textContent = texts[0];
+        else typeEffect();
     }
 
-    // 3. Navbar Scroll Effect
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            navbar.style.padding = '10px 0';
-            navbar.style.background = 'rgba(11, 23, 48, 0.95)';
-        } else {
-            navbar.style.padding = '15px 0';
-            navbar.style.background = 'rgba(11, 23, 48, 0.8)';
-        }
-    });
-
-    // 4. Contact Form (Web3Forms)
-    const form = document.getElementById('contactForm');
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = form.querySelector('button[type="submit"]');
-            const originalText = btn.textContent;
-            btn.textContent = 'در حال ارسال...';
-            btn.disabled = true;
-
-            const formData = new FormData(form);
-            // وب فرم سرویس Web3Forms (نیاز به کلید دارد که در فایل HTML قرار میگیرد)
-            const object = Object.fromEntries(formData);
-            const json = JSON.stringify(object);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            })
-            .then(async (response) => {
-                let json = await response.json();
-                if (response.status == 200) {
-                    btn.textContent = '✓ پیام شما ارسال شد';
-                    btn.style.background = '#28a745';
-                    form.reset();
-                } else {
-                    console.log(response);
-                    btn.textContent = 'خطا در ارسال';
-                    btn.style.background = '#dc3545';
-                }
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                }, 3000);
-            })
-            .catch(error => {
-                console.log(error);
-                btn.textContent = 'خطا در ارسال';
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                }, 3000);
-            });
-        });
+    // Compact glass navigation on scroll
+    const navbar = document.querySelector(".navbar");
+    if (navbar) {
+        const updateNavbar = () => {
+            navbar.classList.toggle("is-scrolled", window.scrollY > 40);
+        };
+        updateNavbar();
+        window.addEventListener("scroll", updateNavbar, { passive: true });
     }
-        // --- Particles Animation ---
-    const canvas = document.getElementById('particles-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let w, h;
 
-        function resizeCanvas() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor() { this.reset(); }
-            reset() {
-                this.x = Math.random() * w;
-                this.y = Math.random() * h;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.5 + 0.2;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x < 0 || this.x > w) this.speedX *= -1;
-                if (this.y < 0 || this.y > h) this.speedY *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(200, 169, 107, ${this.opacity})`; // رنگ طلایی برند
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < 60; i++) particles.push(new Particle());
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, w, h);
-            particles.forEach(p => { p.update(); p.draw(); });
-            // خطوط اتصال
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(200, 169, 107, ${0.08 * (1 - dist/120)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
+    // Subtle electric-blue particle field (disabled for reduced motion / small screens)
+    const canvas = document.getElementById("particles-canvas");
+    if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+            let particles = [], width = 0, height = 0, frame = 0;
+            const resize = () => {
+                const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * ratio);
+                canvas.height = Math.floor(height * ratio);
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+                const count = width < 700 ? 18 : 34;
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width, y: Math.random() * height,
+                    vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+                    radius: Math.random() * 1.2 + .4
+                }));
+            };
+            const draw = () => {
+                frame = requestAnimationFrame(draw);
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(105, 150, 255, .48)";
+                    ctx.fill();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j], dx = p.x - q.x, dy = p.y - q.y;
+                        const distance = Math.hypot(dx, dy);
+                        if (distance < 105) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(69, 226, 242, ${.075 * (1 - distance / 105)})`;
+                            ctx.lineWidth = .6; ctx.stroke();
+                        }
                     }
-                }
-            }
-            requestAnimationFrame(animateParticles);
+                });
+            };
+            resize();
+            window.addEventListener("resize", resize, { passive: true });
+            draw();
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden && frame) cancelAnimationFrame(frame);
+                else if (!document.hidden && !frame) draw();
+            });
         }
-        animateParticles();
     }
 
-        // --- Scroll Reveal Animation ---
-    const revealElements = document.querySelectorAll('.card, .portfolio-item, .section-title');
-    
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                revealObserver.unobserve(entry.target);
-            }
+    // Lightweight reveal, with a no-observer fallback
+    const revealElements = document.querySelectorAll(".card, .portfolio-item, .section-title, .process-step");
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: .12 });
+        revealElements.forEach(element => {
+            element.classList.add("will-reveal");
+            observer.observe(element);
         });
-    }, { threshold: 0.1 });
-
-    revealElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        revealObserver.observe(el);
-    });
+    }
 });
