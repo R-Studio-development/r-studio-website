@@ -81,7 +81,7 @@
                     form.reset();
                     if (window.turnstile) window.turnstile.reset();
                 } else {
-                    throw new Error(result.error || 'خطا در ارسال');
+                    throw new Error(document.documentElement.lang === 'en' ? ({'اطلاعات ناقص است':'Please complete all required fields.','متن نظر خیلی کوتاه است':'Your review is too short.','تنظیمات امنیتی سرور کامل نیست':'The server security settings are incomplete.','تأیید ربات ناموفق بود':'Bot verification failed.','رمز عبور اشتباه است':'Incorrect password.'}[result.error] || 'Submission failed.') : (result.error || 'خطا در ارسال'));
                 }
             } catch (error) {
                 msg.style.display = 'block';
