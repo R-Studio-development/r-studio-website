@@ -202,11 +202,28 @@
     });
   }
 
+  function applyPlaygroundAria(isEnglish) {
+    const labels = isEnglish ? {
+      '#shop-cart-trigger':'Open shopping bag','#shop-cart-close':'Close shopping bag',
+      '#shop-qty-minus':'Decrease quantity','#shop-qty-plus':'Increase quantity',
+      '.shop-view-switch':'Preview size','.shop-categories':'Filter products',
+      '.layout-controls .control-options':'Choose a website experience',
+      '.theme-options':'Choose a color theme'
+    } : {
+      '#shop-cart-trigger':'باز کردن سبد خرید','#shop-cart-close':'بستن سبد خرید',
+      '#shop-qty-minus':'کاهش تعداد','#shop-qty-plus':'افزایش تعداد',
+      '.shop-view-switch':'اندازه پیش‌نمایش','.shop-categories':'دسته‌بندی محصولات',
+      '.layout-controls .control-options':'انتخاب نوع تجربه وب‌سایت',
+      '.theme-options':'انتخاب رنگ‌بندی'
+    };
+    Object.entries(labels).forEach(([selector,label]) => document.querySelectorAll(selector).forEach(node => node.setAttribute('aria-label',label)));
+  }
+
   function applyLanguage(language) {
     const isEnglish = language === "en";
     document.documentElement.lang = isEnglish ? "en" : "fa";
     document.documentElement.dir = isEnglish ? "ltr" : "rtl";
-    document.body.classList.toggle("is-english", isEnglish);
+    document.body.classList.toggle("is-english", isEnglish);\n    applyPlaygroundAria(isEnglish);
     document.querySelectorAll("[data-fa][data-en]").forEach(node => { node.innerHTML = node.dataset[isEnglish ? "en" : "fa"]; });
     const menuButton = document.querySelector(".hamburger");
     if (menuButton) menuButton.setAttribute("aria-label", isEnglish ? "Open menu" : "باز کردن منو");
