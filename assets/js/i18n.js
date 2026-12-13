@@ -352,7 +352,10 @@
         "index.html":"خانه","portfolio.html":"نمونه‌کارها","services.html":"خدمات","about.html":"درباره من","contact.html":"تماس"
       }[key]);
     });
-    if (isEnglish) {\n      (pageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));\n      (completePageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));\n    }
+    if (isEnglish) {
+      (pageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+      (completePageCopy[page] || []).forEach(([selector, value, mode]) => setValue(selector, value, mode));
+    }
     else location.reload();
     const toggle = document.querySelector(".language-toggle");
     if (toggle) {
