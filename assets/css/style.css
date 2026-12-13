@@ -1020,9 +1020,11 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 
 /* Direct-manipulation controls for the hero design playground */
 .drag-mode-toggle,.drag-reset{border:1px solid rgba(139,164,255,.22);background:rgba(14,25,49,.8);color:#A9B8D7;border-radius:6px;padding:6px 9px;font:600 .52rem 'Space Grotesk','Vazirmatn',sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
-.drag-mode-toggle{margin-left:auto;}
+.playground-editor-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-inline-start:auto;min-width:0;}
+.drag-mode-toggle{margin:0;flex:0 0 auto;white-space:nowrap;}
 .drag-mode-toggle.is-active{background:var(--accent);border-color:var(--accent);color:#07101F;}
-.drag-reset{color:#7F91B3;}
+.drag-reset{color:#7F91B3;flex:0 0 auto;white-space:nowrap;}
+.playground-editor-actions .editor-status{max-width:145px;overflow:hidden;text-overflow:ellipsis;}
 .playground-stage .shop-nav,.playground-stage .shop-toolbar,.playground-stage .shop-categories,.playground-stage .shop-product{translate:var(--drag-x,0px) var(--drag-y,0px);}
 .playground-stage .shop-nav,.playground-stage .shop-toolbar,.playground-stage .shop-categories{position:relative;}
 .playground-stage .shop-product{position:relative;}
@@ -1036,7 +1038,12 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 .hero-playground.is-drag-mode .playground-stage .shop-product::after{content:"✥";position:absolute;top:3px;right:4px;z-index:5;color:var(--accent);font-size:12px;pointer-events:none;}
 .hero-playground .playground-stage .is-dragging{cursor:grabbing!important;z-index:8;transition:none!important;}
 .hero-playground .playground-stage .is-dragged{filter:drop-shadow(0 8px 18px rgba(0,0,0,.24));}
-@media(max-width:700px){.drag-mode-toggle,.drag-reset{font-size:.44rem;padding:5px 6px;}.drag-mode-toggle{margin-left:auto;}}
+@media(max-width:700px){
+ .playground-chrome{gap:7px;letter-spacing:.06em;}
+ .playground-editor-actions{gap:5px;}
+ .drag-mode-toggle,.drag-reset{font-size:.42rem;padding:5px 6px;}
+ .playground-editor-actions .editor-status{display:none;}
+}
 
 /* ===== DISTINCT PLAYGROUND ENVIRONMENT =====
    A dedicated surface that separates the interactive hero from the site
@@ -1126,18 +1133,21 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
   z-index: 15;
 }
 .editor-status {
-  min-width: 90px;
-  color: #8296BC;
-  font: 500 .48rem 'Space Grotesk','Vazirmatn',sans-serif;
-  white-space: nowrap;
-  text-align: center;
+  display:block;
+  min-width:0;
+  max-width:145px;
+  color:#8296BC;
+  font:500 .46rem 'Space Grotesk','Vazirmatn',sans-serif;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:center;
 }
 .hero-playground.is-drag-mode .playground-stage .shop-nav,
 .hero-playground.is-drag-mode .playground-stage .shop-toolbar,
 .hero-playground.is-drag-mode .playground-stage .shop-categories,
 .hero-playground.is-drag-mode .playground-stage .shop-product { user-select: none; }
 @media (max-width: 700px) {
-  .editor-status { display: none; }
   .editor-resize-handle { width: 18px; height: 18px; right: -9px; bottom: -9px; }
 }
 @media (prefers-reduced-motion: reduce) {
