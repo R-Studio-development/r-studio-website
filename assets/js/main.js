@@ -327,6 +327,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("detail-swatches").querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-label", productFinish(product)[index]));
                 document.getElementById("preview-selection").textContent = isEnglish ? "VIEWING / " + product.name.toUpperCase() : "در حال مشاهده / " + product.nameFa;
             }
+            document.getElementById("shop-feedback").textContent = "";
+            if (cartOpen) document.getElementById("preview-selection").textContent = isEnglish ? "BAG UPDATED" : "سبد خرید به‌روز شد";
+            else if (detail && !detail.hidden) { /* detail label refreshed above */ }
+            else document.getElementById("preview-selection").textContent = isEnglish ? "SELECT AN OBJECT" : "یک محصول را انتخاب کن";
             setDragMode(dragMode);
         });
         const closePanels=()=>{cartPanel.hidden=true;cartOpen=false;detail.hidden=true;grid.hidden=false;};
@@ -337,8 +341,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("shop-qty-plus").addEventListener("click",()=>{quantity=Math.min(9,quantity+1);qtyOutput.textContent=quantity;});
         document.getElementById("detail-swatches").querySelectorAll("button").forEach((button,index)=>button.addEventListener("click",()=>{selectedFinish[activeProduct]=index;document.querySelectorAll("#detail-swatches button").forEach((item,i)=>item.classList.toggle("is-active",i===index));}));
         document.getElementById("shop-add-button").addEventListener("click",()=>{
-            const product=products[activeProduct], finish=productFinish(product)[selectedFinish[activeProduct]||0], key=activeProduct+"-"+finish;
-            if(!cart[key])cart[key]={...product,index:activeProduct,finish,qty:0};
+            const product=products[activeProduct], finishIndex=selectedFinish[activeProduct]||0, finish=productFinish(product)[finishIndex], key=activeProduct+"-"+finishIndex;
+            if(!cart[key])cart[key]={...product,index:activeProduct,finishIndex,qty:0};
             cart[key].qty+=quantity;renderCart();
             document.getElementById("shop-feedback").textContent=isEnglish?quantity+" × "+product.name+" ADDED TO YOUR BAG":quantity.toLocaleString("fa-IR")+" × "+product.nameFa+" به سبد خرید اضافه شد";
             document.getElementById("preview-selection").textContent=isEnglish?"BAG UPDATED / "+document.getElementById("shop-cart-count").textContent+" ITEMS":"سبد خرید به‌روز شد / "+Number(document.getElementById("shop-cart-count").textContent).toLocaleString("fa-IR")+" محصول";
