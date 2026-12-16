@@ -1494,7 +1494,7 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
   .shop-overline, .shop-result-count { font-size: .48rem; }
   .shop-view-switch button { padding: 6px 8px; font-size: .48rem; }
   .shop-categories { gap: 6px; margin-bottom: 10px; }
-  .shop-category { min-height: 29px; padding: 5px 9px; font-size: .55rem; }
+  .shop-categories button { min-height: 32px; padding: 6px 10px; font-size: .56rem; white-space: nowrap; }
   .shop-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
   .product-art { height: clamp(88px, 27vw, 118px); }
   .product-meta { padding: 8px 7px; }
@@ -1658,4 +1658,22 @@ body.mobile-menu-open { overflow: hidden; }
   .navbar { z-index: 999; }
   .nav-links { z-index: 1002; }
   .hamburger { z-index: 1003; }
+}
+
+/* Mobile section spacing on interior pages with legacy inline top margins. */
+@media (max-width: 768px) {
+  section[style*="margin-top"] {
+    margin-top: 76px !important;
+    padding-top: 34px;
+  }
+  .shop-categories button { min-height: 32px; padding: 6px 10px; font-size: .56rem; white-space: nowrap; }
+  .shop-product-grid { min-width: 0; }
+  .shop-product, .shop-product * { min-width: 0; }
+  .shop-product { touch-action: manipulation; }
+  .detail-options, .detail-swatches { flex-wrap: wrap; }
+  .contact-info-box { padding: 24px 20px; border-radius: 17px; }
+  .about-text h2 { font-size: 1.65rem; line-height: 1.5; }
+  .about-text p, .about-features li { font-size: .93rem; line-height: 1.95; }
+  .process-step { padding: 23px 18px; border-radius: 16px; }
+  .step-number { width: 44px; height: 44px; }
 }
