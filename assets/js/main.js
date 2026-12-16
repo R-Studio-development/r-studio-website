@@ -1,24 +1,66 @@
 document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Accessible mobile navigation
+    // Accessible, touch-friendly mobile navigation with backdrop and scroll lock.
     const hamburger = document.querySelector(".hamburger");
     const navLinks = document.querySelector(".nav-links");
-    const closeMenu = () => {
+    let navBackdrop = null;
+    const setMenuLabel = () => {
+        if (!hamburger) return;
+        const isEnglish = document.documentElement.lang === "en";
+        hamburger.setAttribute("aria-label", isEnglish
+            ? (hamburger.getAttribute("aria-expanded") === "true" ? "Close menu" : "Open menu")
+            : (hamburger.getAttribute("aria-expanded") === "true" ? "بستن منو" : "باز کردن منو"));
+    };
+    const closeMenu = (restoreFocus = false) => {
         if (!hamburger || !navLinks) return;
         navLinks.classList.remove("active");
         hamburger.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("mobile-menu-open");
+        navBackdrop?.classList.remove("is-visible");
+        navLinks.setAttribute("aria-hidden", "true");
+        setMenuLabel();
+        if (restoreFocus) hamburger.focus({ preventScroll: true });
     };
     if (hamburger && navLinks) {
-        hamburger.setAttribute("aria-label", document.documentElement.lang === "en" ? "Open menu" : "باز کردن منو");
+        if (!navLinks.id) navLinks.id = "primary-navigation";
+        hamburger.setAttribute("aria-controls", navLinks.id);
         hamburger.setAttribute("aria-expanded", "false");
+        navLinks.setAttribute("aria-hidden", window.matchMedia("(max-width: 768px)").matches ? "true" : "false");
+        navBackdrop = document.createElement("button");
+        navBackdrop.type = "button";
+        navBackdrop.className = "mobile-nav-backdrop";
+        navBackdrop.setAttribute("aria-label", document.documentElement.lang === "en" ? "Close menu" : "بستن منو");
+        navBackdrop.addEventListener("click", () => closeMenu(true));
+        document.body.append(navBackdrop);
+        setMenuLabel();
+
         hamburger.addEventListener("click", () => {
-            const isOpen = navLinks.classList.toggle("active");
-            hamburger.setAttribute("aria-expanded", String(isOpen));
+            const isOpen = hamburger.getAttribute("aria-expanded") !== "true";
+            if (isOpen) {
+                navLinks.classList.add("active");
+                hamburger.setAttribute("aria-expanded", "true");
+                document.body.classList.add("mobile-menu-open");
+                navBackdrop.classList.add("is-visible");
+                navLinks.setAttribute("aria-hidden", "false");
+                setMenuLabel();
+                navLinks.querySelector("a")?.focus({ preventScroll: true });
+            } else {
+                closeMenu(true);
+            }
         });
-        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeMenu()));
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeMenu();
+            if (event.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true") closeMenu(true);
+        });
+        document.addEventListener("r-studio:languagechange", setMenuLabel);
+        window.matchMedia("(min-width: 769px)").addEventListener?.("change", event => {
+            if (event.matches) {
+                closeMenu();
+                navLinks.setAttribute("aria-hidden", "false");
+            } else {
+                navLinks.setAttribute("aria-hidden", "true");
+            }
         });
     }
 
