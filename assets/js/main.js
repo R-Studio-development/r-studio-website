@@ -441,6 +441,53 @@ document.addEventListener("DOMContentLoaded", () => {
         renderGrid();renderCart();
     }
 
+    // Interactive visual focus and restrained hero parallax for the multidisciplinary homepage.
+    const visualStage = document.querySelector(".studio-hero-visual");
+    if (visualStage) {
+        const focusButtons = visualStage.querySelectorAll("[data-visual-focus]");
+        focusButtons.forEach(button => button.addEventListener("click", () => {
+            const focus = button.dataset.visualFocus;
+            visualStage.dataset.focus = focus;
+            focusButtons.forEach(item => {
+                const active = item === button;
+                item.setAttribute("aria-pressed", String(active));
+            });
+        }));
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (finePointer && !prefersReducedMotion) {
+            let frame = 0;
+            visualStage.addEventListener("pointermove", event => {
+                const rect = visualStage.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - .5;
+                const y = (event.clientY - rect.top) / rect.height - .5;
+                if (frame) cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => {
+                    visualStage.style.setProperty("--parallax-x", (x * 18).toFixed(2) + "px");
+                    visualStage.style.setProperty("--parallax-y", (y * 14).toFixed(2) + "px");
+                });
+            });
+            visualStage.addEventListener("pointerleave", () => {
+                visualStage.style.setProperty("--parallax-x", "0px");
+                visualStage.style.setProperty("--parallax-y", "0px");
+            });
+        }
+    }
+
+    // Reveal the studio's editorial sections as they enter the viewport.
+    const studioReveal = document.querySelectorAll(".studio-home .studio-kicker, .studio-home .studio-hero-copy, .studio-home .studio-section-heading, .studio-home .studio-discipline-card, .studio-home .studio-manifesto > *");
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        studioReveal.forEach(element => element.classList.add("is-in-view"));
+    } else {
+        const studioObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-in-view");
+                studioObserver.unobserve(entry.target);
+            });
+        }, { threshold: .12, rootMargin: "0px 0px -35px 0px" });
+        studioReveal.forEach(element => studioObserver.observe(element));
+    }
+
     // Lightweight reveal, with a no-observer fallback
     const revealElements = document.querySelectorAll(".card, .portfolio-item, .section-title, .process-step");
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
