@@ -1787,3 +1787,38 @@ body{background:var(--studio-paper);color:var(--studio-ink);font-family:'Vazirma
  .section-title{font-size:2rem}
  .footer-cta{border-radius:0}
 }
+
+
+/* =========================================================
+   PERSIAN TYPOGRAPHY — VAZIRMATN
+   Keep the editorial Latin labels in Space Grotesk, but use
+   Vazirmatn consistently for Persian headings and body copy.
+   ========================================================= */
+html[dir="rtl"] body {
+  font-family: 'Vazirmatn', sans-serif;
+}
+html[dir="rtl"] .studio-hero h1,
+html[dir="rtl"] .studio-section-heading h2,
+html[dir="rtl"] .studio-manifesto h2,
+html[dir="rtl"] .studio-discipline-card h3,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .section-subtitle,
+html[dir="rtl"] .studio-intro,
+html[dir="rtl"] .studio-section-heading > p,
+html[dir="rtl"] .manifesto-foot p,
+html[dir="rtl"] .discipline-meta p,
+html[dir="rtl"] .studio-text-link {
+  font-family: 'Vazirmatn', sans-serif;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-hero h1 em,
+html[dir="rtl"] .studio-section-heading h2 em,
+html[dir="rtl"] .studio-manifesto h2 em {
+  font-family: 'Vazirmatn', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-hero h1 {
+  letter-spacing: normal;
+}
