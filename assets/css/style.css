@@ -1787,3 +1787,79 @@ body{background:var(--studio-paper);color:var(--studio-ink);font-family:'Vazirma
  .section-title{font-size:2rem}
  .footer-cta{border-radius:0}
 }
+
+
+/* =========================================================
+   PERSIAN TYPOGRAPHY — VAZIRMATN
+   Keep the editorial Latin labels in Space Grotesk, but use
+   Vazirmatn consistently for Persian headings and body copy.
+   ========================================================= */
+html[dir="rtl"] body {
+  font-family: 'Vazirmatn', sans-serif;
+}
+html[dir="rtl"] .studio-hero h1,
+html[dir="rtl"] .studio-section-heading h2,
+html[dir="rtl"] .studio-manifesto h2,
+html[dir="rtl"] .studio-discipline-card h3,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .section-subtitle,
+html[dir="rtl"] .studio-intro,
+html[dir="rtl"] .studio-section-heading > p,
+html[dir="rtl"] .manifesto-foot p,
+html[dir="rtl"] .discipline-meta p,
+html[dir="rtl"] .studio-text-link {
+  font-family: 'Vazirmatn', sans-serif;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-hero h1 em,
+html[dir="rtl"] .studio-section-heading h2 em,
+html[dir="rtl"] .studio-manifesto h2 em {
+  font-family: 'Vazirmatn', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-hero h1 {
+  letter-spacing: normal;
+}
+
+
+/* Persian type scale refinement: restrained sizes, no italic styling. */
+html[dir="rtl"] .studio-hero h1 {
+  font-size: clamp(2.8rem, 5.2vw, 5.1rem);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-section-heading h2 {
+  font-size: clamp(2rem, 3.4vw, 3.45rem);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-manifesto h2 {
+  font-size: clamp(2rem, 4.1vw, 4.25rem);
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+html[dir="rtl"] .studio-hero h1 em,
+html[dir="rtl"] .studio-section-heading h2 em,
+html[dir="rtl"] .studio-manifesto h2 em,
+html[dir="rtl"] em {
+  font-family: 'Vazirmatn', sans-serif;
+  font-style: normal;
+}
+html[dir="rtl"] .studio-intro { font-size: .96rem; line-height: 2; }
+html[dir="rtl"] .discipline-meta h3 { font-size: 1.35rem; }
+html[dir="rtl"] .studio-text-link { font-size: .82rem; }
+
+@media (max-width: 850px) {
+  html[dir="rtl"] .studio-hero h1 { font-size: clamp(2.65rem, 7.5vw, 4.2rem); }
+}
+@media (max-width: 600px) {
+  html[dir="rtl"] .studio-hero h1 { font-size: clamp(2.25rem, 9.5vw, 3.2rem); line-height: 1.4; }
+  html[dir="rtl"] .studio-section-heading h2 { font-size: 1.9rem; line-height: 1.55; }
+  html[dir="rtl"] .studio-manifesto h2 { font-size: 1.95rem; line-height: 1.65; }
+  html[dir="rtl"] .discipline-meta h3 { font-size: 1.2rem; }
+}
