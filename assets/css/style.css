@@ -1626,7 +1626,5 @@ html[lang="en"] .hero-main-title .hero-title-en { display:inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @media (max-width: 768px) {
-    .nav-links { transition: none; }
-  }
+  .nav-links { transition: none; }
 }
